@@ -1,43 +1,34 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#12161d">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}body{margin:0;-webkit-text-size-adjust:100%}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Risk Desk">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;-webkit-text-size-adjust:100%}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Alpha Risk Desk</title>
+<meta name="claude:search" content="Lotsize- en risicocalculator voor prop-firm-trading op XAUUSD, EURUSD en GBPUSD. Je rekent een trade uit voor één of meerdere accounts tegelijk, beheert open trades, houdt een tradelog bij en bekijkt een regelkaart. Witte, rustige app-indeling met een menubalk onderin.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-/* Layout: single mobile-first column — header + account switcher, status meters, open positions, trade ticket, verdict slip, news, payout, settings drawers */
+/* Altijd licht met witte achtergrond (op verzoek). Layout: single mobile-first column — header + account switcher, status meters, open positions, trade ticket, verdict slip, news, payout, settings drawers */
 :root{
-  --bg:#eef0f3; --panel:#ffffff; --panel-2:#f5f6f8; --line:#d9dde4;
+  --bg:#ffffff; --panel:#ffffff; --panel-2:#f4f5f7; --line:#dfe2e8;
   --fg:#1b2230; --muted:#5d6678; --gold:#a8791d; --gold-soft:#f3e8cf;
   --good:#1f7a4d; --warn:#b26a00; --bad:#b3261e;
   --good-soft:#e2f2e9; --warn-soft:#fbefd9; --bad-soft:#f8e1df; --on-bad:#ffffff;
   --f-display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
   --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --r:10px;
+  --r:10px; color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#12161d; --panel:#1a2029; --panel-2:#212835; --line:#2e3746;
-  --fg:#e7eaf0; --muted:#98a2b3; --gold:#e0b458; --gold-soft:#3a3120;
-  --good:#5cc98f; --warn:#f0b04a; --bad:#f07a70;
-  --good-soft:#18342a; --warn-soft:#3a2d15; --bad-soft:#3d1f1d; --on-bad:#1a0606; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#12161d; --panel:#1a2029; --panel-2:#212835; --line:#2e3746;
-  --fg:#e7eaf0; --muted:#98a2b3; --gold:#e0b458; --gold-soft:#3a3120;
-  --good:#5cc98f; --warn:#f0b04a; --bad:#f07a70;
-  --good-soft:#18342a; --warn-soft:#3a2d15; --bad-soft:#3d1f1d; --on-bad:#1a0606; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.45;padding:16px;padding-block:16px 40px}
 .wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
@@ -175,6 +166,81 @@ nav.tabs button[aria-selected="true"]{background:var(--gold);color:var(--panel)}
 .rc-row .val{font-family:var(--f-mono);font-weight:600;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rc-row p{grid-column:1/-1;margin:0;font-size:.82rem;color:var(--muted)}
 @media (max-width:380px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* v5: app-indeling met menubalk onderin */
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+header.top{gap:6px}
+header.top .meta{gap:4px}
+header.top h1{font-size:1.35rem}
+.tab{display:flex;flex-direction:column;gap:12px}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav.bottom button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;color:var(--muted);font-family:var(--f-display);font-weight:600;font-size:.78rem;letter-spacing:.03em;padding:6px 0;min-height:48px;cursor:pointer}
+nav.bottom svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.bottom button[aria-selected="true"]{color:var(--gold)}
+nav.bottom .badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:var(--panel);font-family:var(--f-mono);font-size:.7rem;line-height:18px;padding:0 5px}
+.seg.target button[aria-pressed="true"]{background:var(--fg);color:var(--panel)}
+.day-rows{display:flex;flex-direction:column;gap:8px}
+.day-row{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:8px;align-items:center}
+.day-row b{font-size:.95rem}
+.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.acc-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.acc-card .nm .nmt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.acc-card .nm{display:flex;align-items:center;gap:6px;min-width:0;font-family:var(--f-display);font-weight:700;font-size:1rem;letter-spacing:.02em}
+.acc-card .kvs{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.8rem}
+.acc-card .kvs span:nth-child(odd){color:var(--muted)}
+.acc-card .kvs span:nth-child(even){font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st-dot{width:9px;height:9px;border-radius:50%;background:var(--good);flex:none}
+.st-dot.warn{background:var(--warn)} .st-dot.bad{background:var(--bad)}
+.news-mini{padding:0 12px}
+.news-mini>summary{display:flex;align-items:center;gap:8px;font-family:var(--f-body);font-weight:500;font-size:.9rem;letter-spacing:0}
+.news-mini .dot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
+.news-mini.bad{border-color:var(--bad);background:var(--bad-soft)} .news-mini.bad .dot{background:var(--bad)}
+.news-mini.warn{border-color:var(--warn);background:var(--warn-soft)} .news-mini.warn .dot{background:var(--warn)}
+.news-mini.ok .dot{background:var(--good)}
+.sub-details{border:1px dashed var(--line);border-radius:8px;padding:0 10px;background:transparent}
+.sub-details>summary{font-size:.9rem;padding:9px 0}
+.lbl-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.risk-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.risk-row input{flex:1;min-width:90px}
+.mini-seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.mini-seg button{border:0;background:var(--panel-2);color:var(--muted);font-family:var(--f-body);font-size:.74rem;padding:3px 8px;cursor:pointer}
+.mini-seg button[aria-pressed="true"]{background:var(--fg);color:var(--panel)}
+.res-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px;border-bottom:1px dashed var(--line);align-items:center}
+.res-row .who{font-family:var(--f-display);font-weight:700;font-size:1rem;letter-spacing:.02em}
+.res-row .det{font-family:var(--f-mono);font-size:.76rem;color:var(--muted)}
+.res-row .lotbtn{border:0;background:transparent;padding:0;cursor:pointer;text-align:right;color:var(--fg)}
+.res-row .lotbtn .lots{font-size:2.4rem}
+.res-row .lotbtn small.cp{display:block;font-family:var(--f-body);font-size:.7rem;color:var(--muted)}
+.res-row.blocked{background:var(--bad-soft)} .res-row.blocked .lots{color:var(--bad)}
+.res-row .nn{grid-column:1/-1;display:flex;flex-direction:column;gap:4px}
+.res-row .nn strong{font-family:var(--f-display);font-weight:700;font-size:1.5rem;letter-spacing:.04em;color:var(--bad);line-height:1}
+.res-row .nn ul{margin:0;padding-left:18px;font-size:.86rem}
+.same{margin:10px 14px 0;padding:9px 12px;border-radius:8px;background:var(--good-soft);font-size:.88rem}
+.same b{font-family:var(--f-mono)}
+.slip .alerts{padding:10px 14px 0}
+.slip .why{margin:10px 14px 0}
+.slip .take{padding:12px 14px 14px}
+.btn.big{width:100%;padding:14px;font-size:1.05rem}
+.groups{display:flex;flex-direction:column;gap:10px}
+.grp{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.grp-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 12px;background:var(--panel-2);flex-wrap:wrap}
+.grp-h b{font-family:var(--f-display);font-size:1.05rem;letter-spacing:.02em}
+.grp-h .sub{font-size:.74rem}
+.grp-r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--line);font-size:.88rem}
+.grp-r .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.grp-a{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 12px;border-top:1px solid var(--line)}
+.grp-a .btn{padding:10px 4px;font-size:.9rem}
+.grp-a .sl{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.grp-a .tp{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.grp-x{padding:0 12px 10px;display:flex;flex-direction:column;gap:8px}
+.grp-x .row2{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px;align-items:center;font-size:.88rem}
+.grp-more{border:0;background:transparent;color:var(--muted);font-size:.8rem;text-decoration:underline;cursor:pointer;padding:0 12px 10px;text-align:left}
+.confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.confirm .hint{flex:1}
+dl.kv{padding:0}
+.rcs{display:flex;flex-direction:column;gap:12px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;background:var(--fg);color:var(--panel);padding:9px 14px;border-radius:99px;font-size:.88rem;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.2);white-space:nowrap}
+@media (max-width:380px){.day-row{grid-template-columns:minmax(0,1fr) 100px;}.day-row .btn{grid-column:1/-1}.grp-r{grid-template-columns:minmax(0,1fr) auto}.res-row .lotbtn .lots{font-size:2rem}}
 @media (max-width:380px){.row.three{grid-template-columns:repeat(2,minmax(0,1fr))}.lots{font-size:2.3rem}.verdict strong{font-size:1.8rem}}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
@@ -182,278 +248,148 @@ nav.tabs button[aria-selected="true"]{background:var(--gold);color:var(--panel)}
 <body>
 
 <div class="wrap">
-  <header>
-    <div class="title-row"><h1>Alpha Risk Desk</h1><span class="ver">v4</span></div>
-    <div class="acc-seg" id="accSeg" role="group" aria-label="Account"></div>
+  <header class="top">
+    <div class="title-row"><h1>Alpha Risk Desk</h1><span class="ver">v5</span></div>
     <div class="meta">
-      <span class="chip gold" id="chipPlan">Alpha Pro 8% · $10K</span>
-      <span class="chip" id="chipMode">Funded</span>
       <span class="chip" id="chipReset">Dagreset …</span>
-      <span class="chip" id="chipInact" hidden>–</span>
       <span class="chip" id="chipSync">Synchroniseren…</span>
     </div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="Onderdelen" id="tabs">
-    <button type="button" role="tab" data-tab="trade" aria-selected="true">Trade</button>
-    <button type="button" role="tab" data-tab="log" aria-selected="false">Log</button>
-    <button type="button" role="tab" data-tab="rules" aria-selected="false">Regels</button>
-  </nav>
-
+  <!-- NIEUWE DAG (alle tabs) -->
   <div class="banner" id="dayBanner" hidden>
-    <b>Nieuwe dag: vul je dagstart-balans in</b>
-    <span class="hint" id="dayBannerHint">Neem de balans over uit MT5 op het moment van de dagreset.</span>
-    <div class="inline">
-      <input type="text" id="dayConfirmVal" inputmode="decimal" aria-label="Dagstart-balans">
-      <button class="btn gold" type="button" id="dayConfirmBtn">Bevestig dagstart</button>
+    <b>Nieuwe dag: bevestig je dagstart-balans</b>
+    <span class="hint">Klopt de balans van MT5 bij de reset? Tik op Klopt, of pas het bedrag aan.</span>
+    <div id="dayRows" class="day-rows"></div>
+  </div>
+
+  <!-- ============ TRADE ============ -->
+  <div class="tab" id="tab-trade">
+    <div class="seg target" role="group" aria-label="Trade plaatsen op" id="tkTarget"></div>
+    <div class="status-grid" id="statusGrid"></div>
+
+    <details class="news-mini" id="newsMini">
+      <summary><span class="dot" id="newsDot"></span><span id="newsLine">Nieuws laden…</span></summary>
+      <div class="inner">
+        <div class="list" id="newsList"></div>
+        <details id="newsAdd" class="sub-details">
+          <summary>+ Nieuws toevoegen</summary>
+          <div class="inner">
+            <div class="row">
+              <div class="field"><label for="nwTime">Tijd (NL)</label><input type="time" id="nwTime"></div>
+              <div class="field"><label for="nwCur">Valuta</label>
+                <select id="nwCur"><option>USD</option><option>EUR</option><option>GBP</option><option>AUD</option><option>CAD</option><option>JPY</option><option>CHF</option><option>NZD</option><option>CNY</option></select></div>
+            </div>
+            <div class="field"><label for="nwName">Naam</label><input type="text" id="nwName" placeholder="bijv. CPI m/m"></div>
+            <div class="row">
+              <div class="field"><label for="nwCat">Soort</label>
+                <select id="nwCat">
+                  <option value="other">Overig high-impact</option><option value="rate">Rentebesluit / persconferentie</option><option value="cpi">CPI / inflatie</option>
+                  <option value="gdp">GDP</option><option value="pce">PCE</option><option value="pmi">PMI</option><option value="jobs">Werkgelegenheid / NFP</option><option value="speech">Speech</option>
+                </select></div>
+              <div class="field"><label for="nwDur">Duur (min)</label><input type="text" id="nwDur" inputmode="numeric" placeholder="0"></div>
+            </div>
+            <button class="btn" type="button" id="nwAddBtn">Toevoegen</button>
+          </div>
+        </details>
+        <p class="hint" id="newsHint" style="margin:0">Voer de high-impact events van vandaag in. Alpha: 5 min vóór tot 5 min ná (speeches en persconferenties de hele duur). Jouw buffer staat bij Account → Instellingen.</p>
+      </div>
+    </details>
+
+    <section aria-label="Nieuwe trade">
+      <div class="seg gold" role="group" aria-label="Instrument" id="tkSym">
+        <button type="button" data-v="XAU">XAUUSD</button><button type="button" data-v="EUR">EURUSD</button><button type="button" data-v="GBP">GBPUSD</button>
+      </div>
+      <div class="field">
+        <div class="lbl-row"><span class="lbl">Risico per trade</span><span class="hint" id="riskHint">–</span></div>
+        <div class="risk-row">
+          <div class="presets" role="group" aria-label="Risico presets" id="riskPresets">
+            <button type="button" data-r="0.25">0,25%</button><button type="button" data-r="0.5">0,5%</button><button type="button" data-r="0.75">0,75%</button><button type="button" data-r="1">1%</button>
+          </div>
+          <input type="text" id="riskPct" inputmode="decimal" aria-label="Risico in procent">
+        </div>
+      </div>
+      <div class="seg dir" role="group" aria-label="Richting" id="tkDir">
+        <button type="button" data-dir="long" data-v="long">Buy</button><button type="button" data-dir="short" data-v="short">Sell</button>
+      </div>
+      <div class="row">
+        <div class="field"><label for="entry">Entry</label><input type="text" id="entry" inputmode="decimal"></div>
+        <div class="field">
+          <div class="lbl-row"><label for="sl" id="slLabel">Stop-loss</label>
+            <span class="mini-seg" role="group" aria-label="SL invoer" id="slMode"><button type="button" data-v="price">prijs</button><button type="button" data-v="dist">afstand</button></span></div>
+          <input type="text" id="sl" inputmode="decimal">
+        </div>
+      </div>
+      <div class="presets" id="slQuick" role="group" aria-label="Snelle SL-afstand"></div>
+      <div class="field"><label for="tp">Take-profit (optioneel)</label><input type="text" id="tp" inputmode="decimal"></div>
+      <details class="sub-details" id="tkMore">
+        <summary>Meer: 10-minutenregel en aantal entries</summary>
+        <div class="inner">
+          <div class="row">
+            <div class="field"><label for="recentLoss">Verlies zelfde asset + richting, &lt;10 min geleden ($)</label><input type="text" id="recentLoss" inputmode="decimal" placeholder="0"></div>
+            <div class="field"><label for="entries">Entries voor dit trade-idee</label><input type="text" id="entries" inputmode="numeric"></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- RESULTAAT -->
+    <div class="slip" id="slip" aria-live="polite">
+      <div id="resRows"></div>
+      <div class="same" id="sameLot" hidden></div>
+      <div class="alerts" id="alerts"></div>
+      <details class="sub-details why" id="whyBox">
+        <summary>Waarom deze lotsize</summary>
+        <div class="inner" id="whyBody"></div>
+      </details>
+      <div class="take"><button class="btn gold big" type="button" id="takeBtn">Trade genomen</button></div>
     </div>
   </div>
 
-  <div class="tab" id="tab-trade">
-  <!-- ACCOUNT STATUS -->
-  <section aria-labelledby="hAcc">
-    <div class="sec-top"><h2 id="hAcc">Account vandaag</h2><span class="sub" id="accNumTxt"></span></div>
-    <div class="row three">
-      <div class="field"><label for="bal">Balans nu</label><input type="text" id="bal" inputmode="decimal"></div>
-      <div class="field"><label for="dayStart">Dagstart-balans</label><input type="text" id="dayStart" inputmode="decimal"></div>
-      <div class="field"><label for="openPL">Open P/L nu</label><input type="text" id="openPL" inputmode="decimal"></div>
-    </div>
-    <div class="meters">
-      <div class="meter">
-        <div class="top"><span class="lbl">Dagruimte (4%, worst case)</span><span class="val" id="dailyVal">–</span></div>
-        <div class="bar"><i id="dailyBar"></i></div>
-        <span class="sub" id="dailySub">–</span>
-      </div>
-      <div class="meter">
-        <div class="top"><span class="lbl">Ruimte tot max drawdown (8%)</span><span class="val" id="maxVal">–</span></div>
-        <div class="bar"><i id="maxBar"></i></div>
-        <span class="sub" id="maxSub">–</span>
-      </div>
-      <div class="meter" id="mrMeter">
-        <div class="top"><span class="lbl">Max Risk per asset</span><span class="val" id="mrVal">–</span></div>
-        <div class="mr-grid" id="mrGrid"></div>
-      </div>
-      <div class="meter">
-        <div class="top"><span class="lbl">Lots open</span><span class="val" id="lotsVal">–</span></div>
-        <div class="bar"><i id="lotsBar"></i></div>
-      </div>
-      <div class="meter" id="tgtMeter">
-        <div class="top"><span class="lbl" id="tgtLbl">Winstdoel</span><span class="val" id="tgtVal">–</span></div>
-        <div class="bar"><i id="tgtBar" class="gold"></i></div>
-        <span class="sub" id="tgtSub">–</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- OPEN POSITIONS -->
-  <section aria-labelledby="hPos">
-    <div class="sec-top"><h2 id="hPos">Open posities</h2><span class="sub" id="posSum"></span></div>
-    <div class="list" id="posList"></div>
-    <details id="posAdd" style="padding:0 12px">
+  <!-- ============ OPEN ============ -->
+  <div class="tab" id="tab-open" hidden>
+    <section>
+      <div class="sec-top"><h2>Open trades</h2><span class="sub" id="openSum"></span></div>
+      <div id="groupList" class="groups"></div>
+    </section>
+    <details id="posAdd">
       <summary>+ Positie handmatig toevoegen</summary>
       <div class="inner">
-        <div class="seg gold" role="group" aria-label="Instrument nieuwe positie" id="paSym">
+        <div class="field"><label for="paAcc">Account</label><select id="paAcc"></select></div>
+        <div class="seg gold" role="group" aria-label="Instrument" id="paSym">
           <button type="button" data-v="XAU" aria-pressed="true">XAUUSD</button><button type="button" data-v="EUR" aria-pressed="false">EURUSD</button><button type="button" data-v="GBP" aria-pressed="false">GBPUSD</button>
         </div>
-        <div class="seg dir" role="group" aria-label="Richting nieuwe positie" id="paDir">
+        <div class="seg dir" role="group" aria-label="Richting" id="paDir">
           <button type="button" data-dir="long" data-v="long" aria-pressed="true">Buy</button><button type="button" data-dir="short" data-v="short" aria-pressed="false">Sell</button>
         </div>
-        <div class="row three">
+        <div class="row">
           <div class="field"><label for="paLots">Lots</label><input type="text" id="paLots" inputmode="decimal"></div>
           <div class="field"><label for="paEntry">Entry</label><input type="text" id="paEntry" inputmode="decimal"></div>
           <div class="field"><label for="paSl">SL (prijs)</label><input type="text" id="paSl" inputmode="decimal"></div>
+          <div class="field"><label for="paTp">TP (optioneel)</label><input type="text" id="paTp" inputmode="decimal"></div>
         </div>
         <button class="btn" type="button" id="paAdd">Positie toevoegen</button>
       </div>
     </details>
-  </section>
-
-  <!-- TRADE TICKET -->
-  <section aria-labelledby="hTrade">
-    <h2 id="hTrade">Nieuwe trade</h2>
-    <div class="seg gold" role="group" aria-label="Instrument" id="tkSym">
-      <button type="button" data-v="XAU">XAUUSD</button><button type="button" data-v="EUR">EURUSD</button><button type="button" data-v="GBP">GBPUSD</button>
-    </div>
-    <div class="field">
-      <span class="lbl">Risico per trade</span>
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-        <div class="presets" role="group" aria-label="Risico presets" id="riskPresets">
-          <button type="button" data-r="0.25">0,25%</button><button type="button" data-r="0.5">0,5%</button><button type="button" data-r="0.75">0,75%</button><button type="button" data-r="1">1%</button>
-        </div>
-        <div style="flex:1;min-width:110px"><input type="text" id="riskPct" inputmode="decimal" aria-label="Risico in procent"></div>
-      </div>
-      <span class="hint" id="riskHint">–</span>
-    </div>
-    <div class="seg" role="group" aria-label="Stop-loss invoer" id="slMode">
-      <button type="button" data-v="price">SL als prijs</button><button type="button" data-v="dist">SL als afstand</button>
-    </div>
-    <div class="seg dir" role="group" aria-label="Richting" id="tkDir">
-      <button type="button" data-dir="long" data-v="long">Buy</button><button type="button" data-dir="short" data-v="short">Sell</button>
-    </div>
-    <div class="row">
-      <div class="field"><label for="entry">Entry</label><input type="text" id="entry" inputmode="decimal"></div>
-      <div class="field"><label for="sl" id="slLabel">Stop-loss</label><input type="text" id="sl" inputmode="decimal"></div>
-    </div>
-    <div class="field"><label for="tp">Take-profit (optioneel)</label><input type="text" id="tp" inputmode="decimal"></div>
-    <div class="row">
-      <div class="field" id="recentWrap"><label for="recentLoss">Verlies op dit asset, zelfde richting, &lt;10 min geleden gesloten ($)</label><input type="text" id="recentLoss" inputmode="decimal" placeholder="0"></div>
-      <div class="field"><label for="entries">Aantal entries voor dit trade-idee</label><input type="text" id="entries" inputmode="numeric"></div>
-    </div>
-  </section>
-
-  <!-- VERDICT / RESULT SLIP -->
-  <div class="slip" id="slip" aria-live="polite">
-    <div class="verdict" id="verdict"><strong>NIET NEMEN</strong><ul id="verdictList"></ul></div>
-    <div class="hero">
-      <div>
-        <div class="lbl">Lotsize</div>
-        <div class="lots"><span id="lots">–</span><small>lot</small></div>
-      </div>
-      <span class="dir none" id="dir">–</span>
-    </div>
-    <dl>
-      <dt>Risico in $</dt><dd id="rRisk">–</dd>
-      <dt>SL-afstand (+ spreadbuffer)</dt><dd id="rDist">–</dd>
-      <dt>Verlies per lot bij SL</dt><dd id="rPer">–</dd>
-      <dt>Winst bij TP · R:R</dt><dd id="rTp">–</dd>
-      <dt>Benodigde margin</dt><dd id="rMargin">–</dd>
-      <dt>Dagruimte als SL raakt</dt><dd id="rAfter">–</dd>
-    </dl>
-    <div class="limits" id="limits"></div>
-    <div class="alerts" id="alerts"></div>
-    <div class="take"><button class="btn gold" type="button" id="takeBtn">Trade genomen: toevoegen aan open posities</button></div>
   </div>
 
-  <!-- NEWS -->
-  <section aria-labelledby="hNews">
-    <div class="sec-top"><h2 id="hNews">Nieuws vandaag</h2><span class="sub" id="newsDate"></span></div>
-    <div class="list" id="newsList"></div>
-    <details id="newsAdd" style="padding:0 12px">
-      <summary>+ Nieuws toevoegen</summary>
-      <div class="inner">
-        <div class="row">
-          <div class="field"><label for="nwTime">Tijd (NL)</label><input type="time" id="nwTime"></div>
-          <div class="field"><label for="nwCur">Valuta</label>
-            <select id="nwCur"><option>USD</option><option>EUR</option><option>GBP</option><option>AUD</option><option>CAD</option><option>JPY</option><option>CHF</option><option>NZD</option><option>CNY</option></select></div>
-        </div>
-        <div class="field"><label for="nwName">Naam</label><input type="text" id="nwName" placeholder="bijv. CPI m/m"></div>
-        <div class="row">
-          <div class="field"><label for="nwCat">Soort</label>
-            <select id="nwCat">
-              <option value="other">Overig high-impact</option><option value="rate">Rentebesluit / persconferentie</option><option value="cpi">CPI / inflatie</option>
-              <option value="gdp">GDP</option><option value="pce">PCE</option><option value="pmi">PMI</option><option value="jobs">Werkgelegenheid / NFP</option><option value="speech">Speech</option>
-            </select></div>
-          <div class="field"><label for="nwDur">Duur (min, speech/persconf.)</label><input type="text" id="nwDur" inputmode="numeric" placeholder="0"></div>
-        </div>
-        <button class="btn" type="button" id="nwAddBtn">Toevoegen</button>
-      </div>
-    </details>
-    <p class="hint" style="margin:0" id="newsHint">Deze pagina kan zelf geen economische kalender ophalen, dus je voert de high-impact events van vandaag hier in (bijvoorbeeld uit je ochtendbriefing). Het venster van Alpha is 5 min vóór tot 5 min ná, bij speeches en persconferenties de hele duur. Jouw eigen buffer staat bij Instellingen.</p>
-  </section>
-
-  <!-- PAYOUT -->
-  <details id="payoutBox">
-    <summary>Payout en scaling</summary>
-    <div class="inner">
-      <div class="seg" role="group" aria-label="Payout-type" id="payType">
-        <button type="button" data-v="biweekly">Bi-weekly</button><button type="button" data-v="ondemand">On-demand</button>
-      </div>
-      <div class="alert" id="payStatus" style="padding:10px 12px">–</div>
-      <dl style="padding:0">
-        <dt>Winst sinds laatste payout</dt><dd id="payTotal">–</dd>
-        <dt>Handelsdagen</dt><dd id="payDays">–</dd>
-        <dt>Beste dag (% van totaal)</dt><dd id="payBest">–</dd>
-        <dt>Nog nodig</dt><dd id="payNeed">–</dd>
-      </dl>
-      <div class="lbl">Daglog (gerealiseerde dag-P/L)</div>
-      <div class="list" id="dayLogList"></div>
-      <div class="row">
-        <div class="field"><label for="dlDate">Datum</label><input type="date" id="dlDate"></div>
-        <div class="field"><label for="dlPl">Dag-P/L ($)</label><input type="text" id="dlPl" inputmode="decimal"></div>
-      </div>
-      <button class="btn" type="button" id="dlAdd">Dag toevoegen of bijwerken</button>
-      <p class="hint" style="margin:0">Gesloten posities in deze pagina worden automatisch bij de dag opgeteld. Bij het aanvragen van een payout moeten al je trades gesloten zijn.</p>
-      <button class="btn danger" type="button" id="payReset">Payout aangevraagd: daglog leegmaken</button>
-      <div id="payResetConfirm" hidden style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <span class="hint" style="flex:1">Daglog van dit account leegmaken?</span>
-        <button class="btn small" type="button" id="payResetNo">Annuleren</button><button class="btn small danger" type="button" id="payResetYes">Leegmaken</button>
-      </div>
-      <div class="alert ok" id="scaleMsg" hidden>Je bent 10% gegroeid: je mag scaling aanvragen.</div>
-    </div>
-  </details>
-
-  <!-- BEHAVIOUR -->
-  <details id="behaveBox">
-    <summary>Gedrag en accountchecks</summary>
-    <div class="inner">
-      <div class="row">
-        <div class="field"><label for="lastTrade">Datum laatste trade</label><input type="date" id="lastTrade"></div>
-        <div class="field"><span class="fl">Inactiviteit</span><div class="alert" id="inactMsg" style="padding:9px 10px">–</div></div>
-      </div>
-      <label class="check"><input type="checkbox" id="ftg"> Focused Trader Group voor dit account</label>
-      <p class="hint" style="margin:0" id="ftgNote">Aan: max 1% risico open (cumulatief), FX-hefboom 1:30, max 2,5 lots per $10K, en na 1% verlies op een symbool pas morgen weer handelen op dat symbool.</p>
-      <div class="lbl">Hedging tussen accounts</div>
-      <div class="alert" id="hedgeMsg" style="padding:9px 10px">–</div>
-      <div class="alert warn" style="padding:9px 10px">2-minutenregel: trades moeten gemiddeld langer dan 2 minuten duren, en minstens 50% van je winst moet uit trades van meer dan 2 minuten komen. Op funded betekent overtreden: alle winst weg.</div>
-    </div>
-  </details>
-
-  <!-- SETTINGS -->
-  <details id="settingsBox">
-    <summary>Instellingen van dit account</summary>
-    <div class="inner">
-      <div class="row">
-        <div class="field"><label for="sName">Naam</label><input type="text" id="sName"></div>
-        <div class="field"><label for="sNumber">Accountnummer</label><input type="text" id="sNumber" inputmode="numeric"></div>
-      </div>
-      <div class="field"><label for="sInit">Startkapitaal ($)</label><input type="text" id="sInit" inputmode="decimal"></div>
-      <div class="field"><span class="fl">Modus</span>
-        <div class="seg" role="group" aria-label="Modus" id="sMode"><button type="button" data-v="eval1">Fase 1</button><button type="button" data-v="eval2">Fase 2</button><button type="button" data-v="funded">Funded</button></div>
-      </div>
-      <div class="field"><span class="fl">Commissie</span>
-        <div class="seg" role="group" aria-label="Commissie" id="sComm"><button type="button" data-v="standard">Standard</button><button type="button" data-v="raw">Raw · $5/lot</button></div>
-      </div>
-      <div class="row">
-        <div class="field"><label for="sNormal">Normaal risico per trade (%)</label><input type="text" id="sNormal" inputmode="decimal"></div>
-        <div class="field"><label for="sSafety">Veiligheidsmarge: limieten benutten tot (%)</label><input type="text" id="sSafety" inputmode="numeric"></div>
-      </div>
-      <div class="lbl">Spreadbuffer per instrument (voorbeeldwaarden, stel zelf in)</div>
-      <div class="row three">
-        <div class="field"><label for="spXAU">XAUUSD ($)</label><input type="text" id="spXAU" inputmode="decimal"></div>
-        <div class="field"><label for="spEUR">EURUSD (pips)</label><input type="text" id="spEUR" inputmode="decimal"></div>
-        <div class="field"><label for="spGBP">GBPUSD (pips)</label><input type="text" id="spGBP" inputmode="decimal"></div>
-      </div>
-      <div class="field"><label for="sNewsBuf">Persoonlijke nieuwsbuffer (min vóór en na)</label><input type="text" id="sNewsBuf" inputmode="numeric"></div>
-      <p class="hint" style="margin:0">Weekend: controleer in MT5 de exacte sluitingstijd per symbool (rechtsklik op het symbool → Specificatie → Sessies). De pagina waarschuwt vanaf vrijdag 20:00 en zegt vanaf 21:30 “NIET NEMEN”.</p>
-      <button class="btn danger" type="button" id="delAcc">Dit account verwijderen</button>
-      <div id="delConfirm" hidden style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <span class="hint" style="flex:1">Account met alle posities en logs verwijderen?</span>
-        <button class="btn small" type="button" id="delNo">Annuleren</button><button class="btn small danger" type="button" id="delYes">Verwijderen</button>
-      </div>
-    </div>
-  </details>
-
-  </div>
-
+  <!-- ============ LOG ============ -->
   <div class="tab" id="tab-log" hidden>
-    <section aria-labelledby="hLog">
-      <div class="sec-top"><h2 id="hLog">Tradelog</h2><span class="sub" id="logAcc"></span></div>
+    <div class="seg target" role="group" aria-label="Account" id="logAccSeg"></div>
+    <section>
       <div class="seg" role="group" aria-label="Periode" id="logPeriod">
         <button type="button" data-v="day">Vandaag</button><button type="button" data-v="week">Week</button><button type="button" data-v="month">Maand</button><button type="button" data-v="all">Alles</button>
       </div>
       <div class="stats" id="logStats"></div>
     </section>
-
-    <section aria-labelledby="hLogOpen" id="logOpenSec">
-      <div class="sec-top"><h2 id="hLogOpen">Nu open</h2><span class="sub" id="logOpenSum"></span></div>
-      <div class="list" id="logOpen"></div>
-      <p class="hint" style="margin:0">Sluit een open positie op het tabblad Trade. Hij komt dan met resultaat en notitie in je log.</p>
+    <section>
+      <h2>Gesloten trades</h2>
+      <div class="list" id="logList"></div>
     </section>
-
     <details id="logAdd">
       <summary>+ Gesloten trade loggen</summary>
       <div class="inner">
-        <p class="hint" style="margin:0">Voor trades die je niet via de calculator hebt genomen. Je kunt er meerdere achter elkaar invoeren.</p>
+        <div class="field"><label for="lgAcc">Account</label><select id="lgAcc"></select></div>
         <div class="seg gold" role="group" aria-label="Instrument" id="lgSym">
           <button type="button" data-v="XAU" aria-pressed="true">XAUUSD</button><button type="button" data-v="EUR" aria-pressed="false">EURUSD</button><button type="button" data-v="GBP" aria-pressed="false">GBPUSD</button>
         </div>
@@ -462,33 +398,109 @@ nav.tabs button[aria-selected="true"]{background:var(--gold);color:var(--panel)}
         </div>
         <div class="row">
           <div class="field"><label for="lgLots">Lots</label><input type="text" id="lgLots" inputmode="decimal"></div>
-          <div class="field"><label for="lgPl">Resultaat ($)</label><input type="text" id="lgPl" inputmode="decimal" placeholder="bijv. -48 of 96"></div>
-        </div>
-        <div class="row">
+          <div class="field"><label for="lgPl">Resultaat ($)</label><input type="text" id="lgPl" inputmode="decimal" placeholder="-48 of 96"></div>
           <div class="field"><label for="lgDate">Datum</label><input type="date" id="lgDate"></div>
-          <div class="field"><label for="lgTime">Tijd (sluiting)</label><input type="time" id="lgTime"></div>
+          <div class="field"><label for="lgTime">Tijd</label><input type="time" id="lgTime"></div>
         </div>
-        <div class="field"><label for="lgNote">Notitie (optioneel)</label><input type="text" id="lgNote" placeholder="bijv. sweep + FVG 15m, te vroeg ingestapt"></div>
-        <label class="check"><input type="checkbox" id="lgApply" checked> Balans en daglog van dit account bijwerken</label>
+        <div class="field"><label for="lgNote">Notitie (optioneel)</label><input type="text" id="lgNote"></div>
+        <label class="check"><input type="checkbox" id="lgApply" checked> Balans en daglog bijwerken</label>
         <button class="btn gold" type="button" id="lgAddBtn">Trade toevoegen aan log</button>
       </div>
     </details>
-
-    <section aria-labelledby="hLogList">
-      <h2 id="hLogList">Gesloten trades</h2>
-      <div class="list" id="logList"></div>
-    </section>
   </div>
 
-  <div class="tab" id="tab-rules" hidden>
-    <section aria-labelledby="hRules">
-      <div class="sec-top"><h2 id="hRules">Regelkaart</h2><span class="sub" id="rcAcc"></span></div>
-      <p class="hint" style="margin:0">Alle bedragen gelden voor het gekozen account en rekenen mee met je startkapitaal.</p>
-      <div class="legend"><span class="tag bad">ACCOUNT DICHT</span><span class="tag warnt">WINST WEG</span><span class="tag">LIMIET / GEDRAG</span></div>
+  <!-- ============ ACCOUNT ============ -->
+  <div class="tab" id="tab-acct" hidden>
+    <div class="seg target" role="group" aria-label="Account" id="accSeg"></div>
+    <section>
+      <div class="sec-top"><h2 id="accTitle">Account</h2><span class="chip" id="chipMode">Funded</span></div>
+      <div class="row three">
+        <div class="field"><label for="bal">Balans nu</label><input type="text" id="bal" inputmode="decimal"></div>
+        <div class="field"><label for="dayStart">Dagstart</label><input type="text" id="dayStart" inputmode="decimal"></div>
+        <div class="field"><label for="openPL">Open P/L</label><input type="text" id="openPL" inputmode="decimal"></div>
+      </div>
+      <div class="meters">
+        <div class="meter"><div class="top"><span class="lbl">Dagruimte (4%, worst case)</span><span class="val" id="dailyVal">–</span></div><div class="bar"><i id="dailyBar"></i></div><span class="sub" id="dailySub">–</span></div>
+        <div class="meter"><div class="top"><span class="lbl">Ruimte tot max drawdown (8%)</span><span class="val" id="maxVal">–</span></div><div class="bar"><i id="maxBar"></i></div><span class="sub" id="maxSub">–</span></div>
+        <div class="meter" id="mrMeter"><div class="top"><span class="lbl">Max Risk per asset</span><span class="val" id="mrVal">–</span></div><div class="mr-grid" id="mrGrid"></div></div>
+        <div class="meter"><div class="top"><span class="lbl">Lots open</span><span class="val" id="lotsVal">–</span></div><div class="bar"><i id="lotsBar"></i></div></div>
+        <div class="meter" id="tgtMeter"><div class="top"><span class="lbl" id="tgtLbl">Winstdoel</span><span class="val" id="tgtVal">–</span></div><div class="bar"><i id="tgtBar" class="gold"></i></div><span class="sub" id="tgtSub">–</span></div>
+      </div>
     </section>
-    <div id="ruleCard" style="display:flex;flex-direction:column;gap:14px"></div>
-    <section aria-labelledby="hLinks">
-      <h2 id="hLinks">Bronnen</h2>
+
+    <details id="payoutBox">
+      <summary>Payout en scaling</summary>
+      <div class="inner">
+        <div class="seg" role="group" aria-label="Payout-type" id="payType"><button type="button" data-v="biweekly">Bi-weekly</button><button type="button" data-v="ondemand">On-demand</button></div>
+        <div class="alert" id="payStatus">–</div>
+        <dl class="kv">
+          <dt>Winst sinds laatste payout</dt><dd id="payTotal">–</dd>
+          <dt>Handelsdagen</dt><dd id="payDays">–</dd>
+          <dt>Beste dag (% van totaal)</dt><dd id="payBest">–</dd>
+          <dt>Nog nodig</dt><dd id="payNeed">–</dd>
+        </dl>
+        <div class="lbl">Daglog (gerealiseerde dag-P/L)</div>
+        <div class="list" id="dayLogList"></div>
+        <div class="row">
+          <div class="field"><label for="dlDate">Datum</label><input type="date" id="dlDate"></div>
+          <div class="field"><label for="dlPl">Dag-P/L ($)</label><input type="text" id="dlPl" inputmode="decimal"></div>
+        </div>
+        <button class="btn" type="button" id="dlAdd">Dag toevoegen of bijwerken</button>
+        <p class="hint" style="margin:0">Gesloten trades tellen automatisch mee. Bij het aanvragen moeten al je trades gesloten zijn.</p>
+        <button class="btn danger" type="button" id="payReset">Payout aangevraagd: daglog leegmaken</button>
+        <div class="confirm" id="payResetConfirm" hidden><span class="hint">Daglog van dit account leegmaken?</span><button class="btn small" type="button" id="payResetNo">Annuleren</button><button class="btn small danger" type="button" id="payResetYes">Leegmaken</button></div>
+        <div class="alert ok" id="scaleMsg" hidden>Je bent 10% gegroeid: je mag scaling aanvragen.</div>
+      </div>
+    </details>
+
+    <details id="behaveBox">
+      <summary>Gedrag en accountchecks</summary>
+      <div class="inner">
+        <div class="row">
+          <div class="field"><label for="lastTrade">Datum laatste trade</label><input type="date" id="lastTrade"></div>
+          <div class="field"><span class="fl">Inactiviteit</span><div class="alert" id="inactMsg">–</div></div>
+        </div>
+        <label class="check"><input type="checkbox" id="ftg"> Focused Trader Group voor dit account</label>
+        <div class="lbl">Hedging tussen accounts</div>
+        <div class="alert" id="hedgeMsg">–</div>
+      </div>
+    </details>
+
+    <details id="settingsBox">
+      <summary>Instellingen van dit account</summary>
+      <div class="inner">
+        <div class="row">
+          <div class="field"><label for="sName">Naam</label><input type="text" id="sName"></div>
+          <div class="field"><label for="sNumber">Accountnummer</label><input type="text" id="sNumber" inputmode="numeric"></div>
+        </div>
+        <div class="field"><label for="sInit">Startkapitaal ($)</label><input type="text" id="sInit" inputmode="decimal"></div>
+        <div class="field"><span class="fl">Modus</span><div class="seg" role="group" aria-label="Modus" id="sMode"><button type="button" data-v="eval1">Fase 1</button><button type="button" data-v="eval2">Fase 2</button><button type="button" data-v="funded">Funded</button></div></div>
+        <div class="field"><span class="fl">Commissie</span><div class="seg" role="group" aria-label="Commissie" id="sComm"><button type="button" data-v="standard">Standard</button><button type="button" data-v="raw">Raw · $5/lot</button></div></div>
+        <div class="row">
+          <div class="field"><label for="sNormal">Normaal risico (%)</label><input type="text" id="sNormal" inputmode="decimal"></div>
+          <div class="field"><label for="sSafety">Veiligheidsmarge (%)</label><input type="text" id="sSafety" inputmode="numeric"></div>
+        </div>
+        <div class="lbl">Spreadbuffer (voorbeeldwaarden, stel zelf in)</div>
+        <div class="row three">
+          <div class="field"><label for="spXAU">XAU ($)</label><input type="text" id="spXAU" inputmode="decimal"></div>
+          <div class="field"><label for="spEUR">EUR (pips)</label><input type="text" id="spEUR" inputmode="decimal"></div>
+          <div class="field"><label for="spGBP">GBP (pips)</label><input type="text" id="spGBP" inputmode="decimal"></div>
+        </div>
+        <div class="field"><label for="sNewsBuf">Persoonlijke nieuwsbuffer (min vóór en na)</label><input type="text" id="sNewsBuf" inputmode="numeric"></div>
+        <p class="hint" style="margin:0">Weekend: controleer in MT5 de sluitingstijd per symbool (Specificatie → Sessies). Waarschuwing vanaf vrijdag 20:00, NIET NEMEN vanaf 21:30.</p>
+        <button class="btn danger" type="button" id="delAcc">Dit account verwijderen</button>
+        <div class="confirm" id="delConfirm" hidden><span class="hint">Account met alle posities en logs verwijderen?</span><button class="btn small" type="button" id="delNo">Annuleren</button><button class="btn small danger" type="button" id="delYes">Verwijderen</button></div>
+      </div>
+    </details>
+  </div>
+
+  <!-- ============ REGELS ============ -->
+  <div class="tab" id="tab-rules" hidden>
+    <div class="seg target" role="group" aria-label="Account" id="rcAccSeg"></div>
+    <div class="legend"><span class="tag bad">ACCOUNT DICHT</span><span class="tag warnt">WINST WEG</span><span class="tag">LIMIET</span></div>
+    <div id="ruleCard" class="rcs"></div>
+    <section>
+      <h2>Bronnen</h2>
       <ul class="rules">
         <li><a href="https://help.alphacapitalgroup.uk/en/articles/8420429-alpha-pro-8-10" target="_blank" rel="noopener">Alpha Pro 8% / 10%</a></li>
         <li><a href="https://help.alphacapitalgroup.uk/en/articles/9293522-can-i-trade-news" target="_blank" rel="noopener">Can I trade news?</a></li>
@@ -497,10 +509,18 @@ nav.tabs button[aria-selected="true"]{background:var(--gold);color:var(--panel)}
       </ul>
       <p class="hint" style="margin:0"><b>Regels gelden volgens de voorwaarden van okt 2026. Bij verschil gaat de site van Alpha voor.</b></p>
     </section>
+    <p class="foot" id="footTxt">Hulpmiddel, geen financieel advies. Bij twijfel rekent de tool met de strengste uitleg. Je invoer wordt gesynchroniseerd tussen je telefoon en laptop.</p>
   </div>
-
-  <p class="foot" id="footTxt">Hulpmiddel, geen financieel advies. Bij twijfel rekent de tool met de strengste uitleg. Je invoer wordt gesynchroniseerd tussen je telefoon en laptop.</p>
 </div>
+
+<nav class="bottom" aria-label="Navigatie" id="tabs">
+  <button type="button" data-tab="trade"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Trade</button>
+  <button type="button" data-tab="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M15 6h5v5"/></svg>Open<span class="badge" id="openBadge" hidden>0</span></button>
+  <button type="button" data-tab="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg>Log</button>
+  <button type="button" data-tab="acct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Account</button>
+  <button type="button" data-tab="rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Regels</button>
+</nav>
+<div class="toast" id="toast" hidden></div>
 <script>
 /* RiskEngine v4 — pure rekenkern (geen DOM). */
 (function(root){
@@ -741,9 +761,11 @@ nav.tabs button[aria-selected="true"]{background:var(--gold);color:var(--panel)}
   const TZ = 'Europe/Amsterdam';
   const hm = d => d.toLocaleTimeString('nl-NL',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});
   const todayNL = () => E.nlParts(new Date()).date;
+  const r2 = x => Math.round(x*100)/100;
   const EX = { XAU:{entry:'4000.00', sl:'3994.00', tp:'4012.00', dist:'6'}, EUR:{entry:'1.17000', sl:'1.16800', tp:'1.17400', dist:'20'}, GBP:{entry:'1.34000', sl:'1.33800', tp:'1.34400', dist:'20'} };
+  const QUICK = { XAU:[3,5,8,10], EUR:[10,15,20,30], GBP:[10,15,20,30] };
 
-  // ---------- state ----------
+  // ---------- state (zelfde opslag als v4, uitgebreid) ----------
   const KEY4 = 'alphaRiskDesk.v4', KEY1 = 'alphaRiskDesk.v1';
   function newAccount(name, init){
     init = init || 10000;
@@ -751,9 +773,20 @@ nav.tabs button[aria-selected="true"]{background:var(--gold);color:var(--panel)}
       mode:'funded', commission:'standard', safety:'80', spread:{XAU:'0.30', EUR:'1.0', GBP:'1.5'}, newsBuf:'15', payoutType:'biweekly',
       normalRisk:'0.5', ftg:false, lastTrade:'', positions:[], closed:[], dayLog:[], history:[], journal:[] };
   }
-  function defTicket(){ return { sym:'XAU', dir:'long', slMode:'price', riskPct:'0.5', vals:{}, recentLoss:'', entries:'1' }; }
+  function defTicket(){ return { sym:'XAU', dir:'long', slMode:'price', riskPct:'0.5', vals:{}, recentLoss:'', entries:'1', target:'all' }; }
   function fresh(){ const a = newAccount('Account A'), b = newAccount('Account B'); return { v:4, updatedAt:0, fresh:true, accounts:[a,b], active:a.id, tk:defTicket(), news:{date:todayNL(), events:[]} }; }
-  function migrateV3(o){ // GitHub-app v3 (meerdere accounts + tradelog)
+  function migrateV1(o){
+    const s = fresh(); delete s.fresh;
+    const f = o.fields || {}, a = s.accounts[0], init = num(f.initBal) || 10000;
+    a.init = String(init); a.bal = f.bal ?? String(init); a.dayStart = f.dayStart ?? a.bal; a.openPL = f.openPL ?? '0';
+    a.commission = num(f.comm) > 0 ? 'raw' : 'standard';
+    if (o.sym && SYM[o.sym]) s.tk.sym = o.sym;
+    if (o.slMode) s.tk.slMode = o.slMode;
+    if (o.riskPct) { s.tk.riskPct = String(o.riskPct); s.accounts.forEach(x => x.normalRisk = String(o.riskPct)); }
+    if (o.trade) Object.entries(o.trade).forEach(([k,v]) => { if (SYM[k] && v) s.tk.vals[k] = { entry:v.entry, sl:v.sl, tp:v.tp }; });
+    s.updatedAt = Date.now(); s.migratedFrom = 'v1'; return s;
+  }
+  function migrateV3(o){
     const s = fresh(); delete s.fresh; s.accounts = [];
     o.accounts.forEach(x => {
       const init = num(x.init) || 10000, a = newAccount(x.name || 'Account', init);
@@ -763,27 +796,21 @@ nav.tabs button[aria-selected="true"]{background:var(--gold);color:var(--panel)}
       a.closed = a.journal.map(j => ({ t:j.closeT, sym:j.sym, dir:j.dir, pl:j.pl, dayKey:E.brokerDayKey(new Date(j.closeT)) }));
       const lastT = a.journal.reduce((m,j) => Math.max(m, j.closeT), 0); if (lastT) a.lastTrade = E.nlParts(new Date(lastT)).date;
       if (o.riskPct) a.normalRisk = String(o.riskPct);
-      s.accounts.push(a);
-      if (x.id === o.active) s.active = a.id;
+      s.accounts.push(a); if (x.id === o.active) s.active = a.id;
     });
     if (!s.accounts.find(a => a.id === s.active)) s.active = s.accounts[0].id;
     if (o.sym && SYM[o.sym]) s.tk.sym = o.sym;
-    if (o.slMode) s.tk.slMode = o.slMode;
     if (o.riskPct) s.tk.riskPct = String(o.riskPct);
-    if (o.trade) Object.entries(o.trade).forEach(([k,v]) => { if (SYM[k] && v) s.tk.vals[k] = { entry:v.entry, sl:v.sl, tp:v.tp }; });
-    s.updatedAt = Date.now(); s.migratedFrom = 'v3';
-    return s;
+    s.updatedAt = Date.now(); s.migratedFrom = 'v3'; return s;
   }
-  function migrateV1(o){
-    const s = fresh(); delete s.fresh;
-    const f = o.fields || {}, a = s.accounts[0], init = num(f.initBal) || 10000;
-    a.init = String(init); a.bal = f.bal ?? String(init); a.dayStart = f.dayStart ?? a.bal; a.openPL = f.openPL ?? '0';
-    a.commission = num(f.comm) > 0 ? 'raw' : 'standard';
-    if (o.sym && SYM[o.sym]) s.tk.sym = o.sym;
-    if (o.slMode) s.tk.slMode = o.slMode;
-    if (o.riskPct) { s.tk.riskPct = String(o.riskPct); a.normalRisk = String(o.riskPct); s.accounts[1].normalRisk = String(o.riskPct); }
-    if (o.trade) Object.entries(o.trade).forEach(([k,v]) => { if (SYM[k] && v) s.tk.vals[k] = { entry:v.entry, sl:v.sl, tp:v.tp }; });
-    s.updatedAt = Date.now(); s.migratedFrom = 'v1';
+  function normalize(s){
+    s.tk = Object.assign(defTicket(), s.tk || {});
+    (s.accounts||[]).forEach(a => {
+      if (!Array.isArray(a.journal)) a.journal = (a.closed||[]).map(c => ({ id:uid(), closeT:c.t, sym:c.sym, dir:c.dir, lots:null, pl:c.pl, note:'', applied:true }));
+      ['positions','closed','dayLog','history'].forEach(k => { if (!Array.isArray(a[k])) a[k] = []; });
+      a.positions.forEach(p => { if (!p.id) p.id = uid(); if (!p.group) p.group = p.id; });
+    });
+    if (!s.news) s.news = { date:todayNL(), events:[] };
     return s;
   }
   let st;
@@ -791,14 +818,14 @@ nav.tabs button[aria-selected="true"]{background:var(--gold);color:var(--panel)}
     const s4 = JSON.parse(localStorage.getItem(KEY4) || 'null');
     if (s4 && s4.v === 4) st = s4;
     else {
-      const s3 = JSON.parse(localStorage.getItem('alphaRiskDesk.v3') || 'null');
-      const s1 = JSON.parse(localStorage.getItem(KEY1) || 'null');
+      const s3 = JSON.parse(localStorage.getItem('alphaRiskDesk.v3') || 'null'), s1 = JSON.parse(localStorage.getItem(KEY1) || 'null');
       st = (s3 && Array.isArray(s3.accounts) && s3.accounts.length) ? migrateV3(s3) : s1 ? migrateV1(s1) : fresh();
     }
   } catch(e){ st = fresh(); }
-  function ensureJournal(s){ (s.accounts||[]).forEach(a => { if (!Array.isArray(a.journal)) a.journal = (a.closed||[]).map(c => ({ id:uid(), closeT:c.t, sym:c.sym, dir:c.dir, lots:null, pl:c.pl, note:'', applied:true })); }); return s; }
-  ensureJournal(st);
+  normalize(st);
   const acc = () => st.accounts.find(a => a.id === st.active) || st.accounts[0];
+  const byId = id => st.accounts.find(a => a.id === id);
+  const targets = () => st.tk.target === 'all' && st.accounts.length > 1 ? st.accounts.slice() : [byId(st.tk.target) || acc()];
 
   let syncRef = null, syncTimer = null;
   function save(){
@@ -809,15 +836,30 @@ nav.tabs button[aria-selected="true"]{background:var(--gold);color:var(--panel)}
     }, 600); }
   }
   function setSync(k){ const c = $('chipSync'); c.className = 'chip ' + (k==='ok' ? 'ok' : 'off');
-    c.textContent = k==='ok' ? 'Gesynchroniseerd' : k==='err' ? 'Sync mislukt, lokaal bewaard' : 'Alleen dit apparaat'; }
+    c.textContent = k==='ok' ? 'Gesynchroniseerd' : k==='err' ? 'Sync mislukt, lokaal bewaard' : 'Opgeslagen op dit apparaat'; }
 
   // ---------- helpers ----------
   const setSeg = (id, val) => $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === val));
-  const setVal = (id, v) => { const el = $(id); if (document.activeElement !== el) el.value = v ?? ''; };
+  const setVal = (id, v) => { const el = $(id); if (el && document.activeElement !== el) el.value = v ?? ''; };
   const paint = (el, f) => { f = Math.max(0, Math.min(1, isFinite(f) ? f : 0)); el.style.width = (f*100)+'%'; el.className = f < .25 ? 'bad' : f < .5 ? 'warn' : ''; };
-  const modeLabel = m => m === 'eval1' ? 'Evaluatie fase 1' : m === 'eval2' ? 'Evaluatie fase 2' : 'Funded';
-  const daysSince = d => { if (!d) return null; const t = Date.UTC(+d.slice(0,4), +d.slice(5,7)-1, +d.slice(8,10)); const n = todayNL(); const u = Date.UTC(+n.slice(0,4), +n.slice(5,7)-1, +n.slice(8,10)); return Math.round((u - t)/864e5); };
+  const modeLabel = m => m === 'eval1' ? 'Fase 1' : m === 'eval2' ? 'Fase 2' : 'Funded';
+  const daysSince = d => { if (!d) return null; const t = Date.UTC(+d.slice(0,4), +d.slice(5,7)-1, +d.slice(8,10)); const n = todayNL(); return Math.round((Date.UTC(+n.slice(0,4), +n.slice(5,7)-1, +n.slice(8,10)) - t)/864e5); };
   const tkVals = () => { const t = st.tk; t.vals[t.sym] = t.vals[t.sym] || { entry:EX[t.sym].entry, sl: t.slMode === 'price' ? EX[t.sym].sl : EX[t.sym].dist, tp:EX[t.sym].tp }; return t.vals[t.sym]; };
+  let toastT; function toast(t){ const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 1800); }
+  async function copyText(txt){
+    try { await navigator.clipboard.writeText(txt); toast(`${txt} gekopieerd, plak in MT5`); }
+    catch(e){ const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch(_){} ta.remove(); toast(ok ? `${txt} gekopieerd` : `Lotsize: ${txt}`); }
+  }
+  function segAccounts(id, current, withAll, onPick){
+    const box = $(id); box.innerHTML = '';
+    const opts = st.accounts.map(a => ({ v:a.id, l:a.name }));
+    if (withAll && st.accounts.length > 1) opts.push({ v:'all', l: st.accounts.length === 2 ? 'Beide' : 'Alle' });
+    opts.forEach(o => { const b = document.createElement('button'); b.type = 'button'; b.dataset.v = o.v; b.textContent = o.l; b.setAttribute('aria-pressed', o.v === current); b.onclick = () => onPick(o.v); box.appendChild(b); });
+    return box;
+  }
+
+  // ---------- nieuws ----------
+  let autoNews = null, calNews = [];
   function todaysNews(){
     const d = todayNL();
     if (!st.news || st.news.date !== d) st.news = { date:d, events:[] };
@@ -826,8 +868,6 @@ nav.tabs button[aria-selected="true"]{background:var(--gold);color:var(--panel)}
     calNews.filter(e => e.date === d).forEach(e => auto.push(Object.assign({}, e, { auto:true })));
     return own.concat(auto).sort((a,b) => String(a.time).localeCompare(String(b.time)));
   }
-  let autoNews = null, calNews = [];
-  // GitHub-app: nieuwskalender uit de repository (calendar.json, Forex Factory-formaat). In de claude.ai-versie wordt dit overgeslagen.
   const catOf = t => /rate|monetary policy|fomc|press conference/i.test(t) ? 'rate' : /cpi|inflation/i.test(t) ? 'cpi' : /gdp/i.test(t) ? 'gdp' : /pce/i.test(t) ? 'pce' : /pmi/i.test(t) ? 'pmi' : /employment|payroll|unemployment|jobless|claims|nfp/i.test(t) ? 'jobs' : /speaks|speech|testifies|hearing/i.test(t) ? 'speech' : 'other';
   async function loadCalendarFile(){
     let data = null;
@@ -840,444 +880,410 @@ nav.tabs button[aria-selected="true"]{background:var(--gold);color:var(--panel)}
     calNews = data.filter(e => e && e.impact === 'High' && e.date).map(e => {
       const t = new Date(e.date); if (isNaN(t)) return null;
       const p = E.nlParts(t), cat = catOf(e.title || '');
-      // speeches en persconferenties: duur onbekend, dus streng 60 min
-      return { id:'cal-' + e.date + e.country + e.title, date:p.date, time:String(p.h).padStart(2,'0') + ':' + String(p.m).padStart(2,'0'), cur:e.country, name:e.title, cat, dur: (cat === 'speech' || /press conference/i.test(e.title)) ? 60 : 0 };
+      return { id:'cal-' + e.date + e.country + e.title, date:p.date, time:String(p.h).padStart(2,'0') + ':' + String(p.m).padStart(2,'0'), cur:e.country, name:e.title, cat, dur:(cat === 'speech' || /press conference/i.test(e.title)) ? 60 : 0 };
     }).filter(Boolean);
-    calc(); renderNews();
+    renderTrade(); renderNews();
   }
-
-  // ---------- render: static inputs from state ----------
-  function fillInputs(){
-    const a = acc(), t = st.tk, v = tkVals();
-    setVal('bal', a.bal); setVal('dayStart', a.dayStart); setVal('openPL', a.openPL);
-    setVal('sName', a.name); setVal('sNumber', a.number); setVal('sInit', a.init); setVal('sNormal', a.normalRisk); setVal('sSafety', a.safety);
-    setVal('spXAU', a.spread.XAU); setVal('spEUR', a.spread.EUR); setVal('spGBP', a.spread.GBP); setVal('sNewsBuf', a.newsBuf);
-    setVal('lastTrade', a.lastTrade); $('ftg').checked = !!a.ftg;
-    setSeg('sMode', a.mode); setSeg('sComm', a.commission); setSeg('payType', a.payoutType);
-    setSeg('tkSym', t.sym); setSeg('slMode', t.slMode); setSeg('tkDir', t.dir);
-    setVal('riskPct', t.riskPct); setVal('entry', v.entry); setVal('sl', v.sl); setVal('tp', v.tp);
-    setVal('recentLoss', t.recentLoss); setVal('entries', t.entries);
-    $('slLabel').textContent = t.slMode === 'price' ? 'Stop-loss (prijs)' : (t.sym === 'XAU' ? 'SL-afstand ($)' : 'SL-afstand (pips)');
-    if (!$('dlDate').value) $('dlDate').value = todayNL();
-  }
-
-  function renderAccounts(){
-    const box = $('accSeg'); box.innerHTML = '';
-    st.accounts.forEach(a => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'acc-tab'; b.setAttribute('aria-pressed', a.id === st.active);
-      b.innerHTML = `<b>${esc(a.name)}</b><span>${esc(a.number || modeLabel(a.mode))} · ${usd(num(a.bal),0)}</span>`;
-      b.onclick = () => { st.active = a.id; save(); renderAll(); };
-      box.appendChild(b);
-    });
-    const add = document.createElement('button'); add.type = 'button'; add.className = 'acc-tab add'; add.textContent = '+ Account';
-    add.onclick = () => { const n = st.accounts.length; const a = newAccount('Account ' + String.fromCharCode(65 + n)); st.accounts.push(a); st.active = a.id; save(); renderAll(); $('settingsBox').open = true; };
-    box.appendChild(add);
-  }
-
-  function renderPositions(res){
-    const a = acc(), box = $('posList'); box.innerHTML = '';
-    if (!a.positions.length) { box.innerHTML = '<p class="empty">Geen open posities op dit account.</p>'; $('posSum').textContent = ''; return; }
-    a.positions.forEach(p => {
-      const w = E.worstLoss(p, a), S = SYM[p.sym];
-      const it = document.createElement('div'); it.className = 'item';
-      it.innerHTML = `<div class="main"><b>${S.name}</b><span class="tag ${p.dir}">${p.dir === 'long' ? 'BUY' : 'SELL'}</span><span class="tag">${fmt(num(p.lots))} lot</span>${w === null ? '<span class="tag bad">GEEN SL</span>' : ''}
-        <div class="meta2">entry ${esc(p.entry)} · SL ${p.sl === '' || p.sl == null ? '–' : esc(p.sl)} · worst case ${w === null ? 'onbeperkt' : usd(-w)}</div></div>
-        <div class="acts"><button class="btn small" type="button" data-act="close">Sluiten</button><button class="x" type="button" data-act="del" aria-label="Positie verwijderen">✕</button></div>
-        <div class="closer" hidden><input type="text" inputmode="decimal" placeholder="Resultaat $ (bijv. -48)" aria-label="Gerealiseerd resultaat" data-f="pl"><input type="text" placeholder="Notitie (optioneel)" aria-label="Notitie" data-f="note" style="max-width:none;flex:1 1 180px"><button class="btn small gold" type="button" data-act="confirm">Bevestig sluiten</button><button class="btn small" type="button" data-act="cancel">Annuleren</button></div>`;
-      const closer = it.querySelector('.closer');
-      it.querySelector('[data-act=close]').onclick = () => { closer.hidden = false; closer.querySelector('[data-f=pl]').focus(); };
-      it.querySelector('[data-act=cancel]').onclick = () => { closer.hidden = true; };
-      it.querySelector('[data-act=del]').onclick = () => { a.positions = a.positions.filter(x => x.id !== p.id); save(); renderAll(); };
-      it.querySelector('[data-act=confirm]').onclick = () => {
-        const pl = num(closer.querySelector('[data-f=pl]').value); if (!isFinite(pl)) { closer.querySelector('[data-f=pl]').focus(); return; }
-        const now = new Date();
-        a.positions = a.positions.filter(x => x.id !== p.id);
-        a.journal.push({ id:uid(), openT:p.openT || null, closeT:now.getTime(), sym:p.sym, dir:p.dir, lots:+p.lots, entry:p.entry, sl:p.sl, pl, riskPct:p.riskPct ?? null, note:closer.querySelector('[data-f=note]').value.trim(), applied:true });
-        if (a.journal.length > 2000) a.journal = a.journal.slice(-2000);
-        a.closed.push({ t: now.getTime(), sym: p.sym, dir: p.dir, pl, dayKey: E.brokerDayKey(now) }); if (a.closed.length > 300) a.closed = a.closed.slice(-300);
-        a.bal = String(Math.round((num(a.bal) + pl)*100)/100);
-        const d = todayNL(), row = a.dayLog.find(x => x.date === d); if (row) row.pl = Math.round((num(row.pl) + pl)*100)/100; else a.dayLog.push({ date:d, pl });
-        save(); renderAll();
-      };
-      box.appendChild(it);
-    });
-    $('posSum').textContent = `${fmt(res.openLots)} lot · worst case ${usd(-res.worstTotal)}`;
-  }
-
   function renderNews(){
-    const list = $('newsList'), evs = todaysNews(); list.innerHTML = '';
-    $('newsDate').textContent = new Date().toLocaleDateString('nl-NL',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'});
-    if (!evs.length) { list.innerHTML = '<p class="empty">Nog geen nieuws ingevoerd voor vandaag.</p>'; return; }
-    const a = acc(), buf = num(a.newsBuf) >= 0 ? num(a.newsBuf) : 15, now = Date.now();
+    const evs = todaysNews(), list = $('newsList'); list.innerHTML = '';
+    const sym = st.tk.sym, now = Date.now(), a = targets()[0], buf = num(a.newsBuf) >= 0 ? num(a.newsBuf) : 15;
+    let line = 'Geen high-impact nieuws ingevoerd voor vandaag', cls = '';
+    const mine = evs.map(ev => ({ ev, w:E.newsWindows(ev, ev.date, buf), aff:SYMS.filter(s => E.newsAffects(ev, s)) })).filter(x => x.aff.includes(sym));
+    const act = mine.find(x => now >= Math.min(x.w.alpha[0], x.w.own[0]) && now <= Math.max(x.w.alpha[1], x.w.own[1]));
+    const next = mine.find(x => now < Math.min(x.w.alpha[0], x.w.own[0]));
+    if (act) { cls = 'bad'; line = `Nu nieuwsvenster: ${act.ev.cur} ${act.ev.name} (${act.ev.time})`; }
+    else if (next) { const m = Math.round((Math.min(next.w.alpha[0], next.w.own[0]) - now)/60e3); cls = m <= 60 ? 'warn' : 'ok'; line = `${m <= 60 ? `Over ${m} min venster` : 'Volgende'}: ${next.ev.cur} ${next.ev.name} om ${next.ev.time}`; }
+    else if (evs.length) { cls = 'ok'; line = `Vandaag geen nieuws meer voor ${SYM[sym].name}`; }
+    $('newsMini').className = 'news-mini ' + cls; $('newsLine').textContent = `${line}${evs.length ? ` · ${evs.length} event${evs.length>1?'s':''}` : ''}`;
+    if (!evs.length) { list.innerHTML = '<p class="empty">Nog geen nieuws voor vandaag.</p>'; return; }
     evs.forEach(ev => {
-      const w = E.newsWindows(ev, ev.date, buf), aff = SYMS.filter(s => E.newsAffects(ev, s));
-      const active = now >= Math.min(w.alpha[0], w.own[0]) && now <= Math.max(w.alpha[1], w.own[1]), past = now > Math.max(w.alpha[1], w.own[1]);
+      const w = E.newsWindows(ev, ev.date, buf), aff = SYMS.filter(s => E.newsAffects(ev, s)), past = now > Math.max(w.alpha[1], w.own[1]);
       const it = document.createElement('div'); it.className = 'item'; if (past) it.style.opacity = '.5';
-      it.innerHTML = `<div class="main"><b>${esc(ev.time)}</b> <span class="tag">${esc(ev.cur)}</span> ${esc(ev.name)} ${active ? '<span class="tag bad">NU</span>' : ''}
-        <div class="meta2">Raakt: ${aff.length ? aff.map(s => SYM[s].name).join(', ') : 'geen van je paren'} · Alpha ${hm(new Date(w.alpha[0]))}–${hm(new Date(w.alpha[1]))} · jij ${hm(new Date(w.own[0]))}–${hm(new Date(w.own[1]))}${ev.auto ? ' · automatisch' : ''}</div></div>
-        <div class="acts">${ev.auto ? '' : '<button class="x" type="button" aria-label="Verwijderen">✕</button>'}</div>`;
+      it.innerHTML = `<div class="main"><b>${esc(ev.time)}</b> <span class="tag">${esc(ev.cur)}</span> ${esc(ev.name)}<div class="meta2">${aff.length ? aff.map(s => SYM[s].name).join(', ') : 'raakt je paren niet'} · jij ${hm(new Date(w.own[0]))}–${hm(new Date(w.own[1]))}${ev.auto ? ' · automatisch' : ''}</div></div><div class="acts">${ev.auto ? '' : '<button class="x" type="button" aria-label="Verwijderen">✕</button>'}</div>`;
       const x = it.querySelector('.x'); if (x) x.onclick = () => { st.news.events = st.news.events.filter(e => e.id !== ev.id); save(); renderAll(); };
       list.appendChild(it);
     });
   }
 
-  function renderPayout(){
-    const a = acc(), p = E.payout(a), box = $('dayLogList'); box.innerHTML = '';
-    a.dayLog.slice().sort((x,y) => y.date.localeCompare(x.date)).forEach(r => {
-      const it = document.createElement('div'); it.className = 'item';
-      it.innerHTML = `<div class="main"><b>${new Date(r.date+'T12:00:00Z').toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})}</b><div class="meta2">${usd(num(r.pl))}${p.total > 0 && num(r.pl) === p.best ? ' · beste dag' : ''}</div></div><div class="acts"><button class="x" type="button" aria-label="Dag verwijderen">✕</button></div>`;
-      it.querySelector('.x').onclick = () => { a.dayLog = a.dayLog.filter(x => x !== r); save(); renderAll(); };
-      box.appendChild(it);
+  // ---------- nieuwe dag ----------
+  function renderDay(){
+    const now = new Date(), need = st.accounts.filter(a => a.dayKey !== E.brokerDayKey(now)), box = $('dayRows');
+    $('dayBanner').hidden = !need.length;
+    if (!need.length) { box.innerHTML = ''; box.dataset.k = ''; return; }
+    const k = need.map(a => a.id).join(',');
+    if (box.dataset.k === k && box.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;
+    box.dataset.k = k; box.innerHTML = '';
+    need.forEach(a => {
+      const r = document.createElement('div'); r.className = 'day-row';
+      r.innerHTML = `<b>${esc(a.name)}</b><input type="text" inputmode="decimal" aria-label="Dagstart ${esc(a.name)}" value="${esc(a.bal)}"><button class="btn gold small" type="button">Klopt</button>`;
+      r.querySelector('button').onclick = () => { const v = num(r.querySelector('input').value); if (!isFinite(v)) { r.querySelector('input').focus(); return; }
+        a.dayStart = String(v); a.dayKey = E.brokerDayKey(new Date()); if (!a.positions.length) a.openPL = '0'; save(); renderAll(); toast(`Dagstart ${a.name} bevestigd`); };
+      box.appendChild(r);
     });
-    if (!a.dayLog.length) box.innerHTML = '<p class="empty">Nog geen dagen sinds de laatste payout.</p>';
-    $('payTotal').textContent = usd(p.total); $('payDays').textContent = String(p.days);
-    $('payBest').textContent = p.total > 0 ? `${usd(p.best)} · ${fmt(p.bestPct*100,0)}%` : '–';
-    $('payNeed').textContent = p.ok ? '–' : usd(p.need);
-    const s = $('payStatus');
-    if (a.mode !== 'funded') { s.className = 'alert warn'; s.textContent = 'Payouts gelden pas op een funded account.'; }
-    else if (p.ok) { s.className = 'alert ok'; s.textContent = 'Je mag een payout aanvragen. Sluit eerst al je trades.'; }
-    else { s.className = 'alert warn'; s.textContent = `Nog geen payout: ${p.why.join(', ')}.`; }
-    $('scaleMsg').hidden = !(a.mode === 'funded' && p.scaling);
   }
 
-  function renderRuleCard(a, r){
-    const init = num(a.init) || 10000, cap = E.lotCap(init, a.ftg), mr = E.maxRiskPct(init), m = (num(a.safety)||80)/100;
-    const funded = a.mode === 'funded', nr = E.nextReset(new Date());
-    const dayAllow = 0.04*Math.min(init, num(a.dayStart)||init);
-    const row = (name, val, desc) => `<div class="rc-row"><b>${esc(name)}</b><span class="val">${esc(val)}</span>${desc ? `<p>${esc(desc)}</p>` : ''}</div>`;
-    const card = (cls, title, tag, rows) => `<div class="rc rc-${cls}"><h3>${esc(title)}${tag}</h3>${rows.join('')}</div>`;
-    const T = { hard:'<span class="tag bad">ACCOUNT DICHT</span>', soft:'<span class="tag warnt">WINST WEG</span>', lim:'<span class="tag">LIMIET</span>', mine:'<span class="tag long">MIJN REGELS</span>' };
-    const html = [];
-    html.push(card('hard','Harde limieten', T.hard, [
-      row('Daily drawdown 4%', `${usd(dayAllow,0)} / dag`, `Ondergrens vandaag ${usd((num(a.dayStart)||init) - dayAllow)}. Dagstart-balans − 4% × min(startkapitaal, dagstart). Getoetst op equity: open verlies telt mee.`),
-      row('Max drawdown 8% (statisch)', usd(init*0.92,0), `Equity nooit onder deze grens. Reset nooit; beweegt niet mee met winst.`),
-      ...(funded ? [row(`Max Risk Rule ${fmt(mr*100,0)}% per asset`, usd(init*mr,0), 'Open verlies per asset (alle verliezende posities samen, winnende verrekenen niets). Sluiten en binnen 10 min opnieuw openen in dezelfde richting telt samen.')] : []),
-      row('Inactiviteit', '30 dagen', 'Langer dan 30 dagen geen trade = account definitief dicht. De tool waarschuwt vanaf 20 dagen.'),
-      row('Hedging tussen accounts', 'verboden', 'Geen tegengestelde posities op account A en B op hetzelfde of een gecorreleerd paar (EURUSD ↔ GBPUSD).')
-    ]));
-    html.push(card('soft', funded ? 'Funded: overtreden = winst weg' : 'Funded-regels (nu nog niet actief)', T.soft, [
-      row('Nieuws', '±5 min', 'Van 5 min vóór tot 5 min ná high-impact nieuws niet openen of sluiten op het betrokken paar. Ook een SL of TP die in het venster raakt telt mee. Speeches en persconferenties: de hele duur.'),
-      row('Weekend holding', 'niet toegestaan', 'Sluit alles vóór het weekend. Controleer de sluitingstijd per symbool in MT5. Tool: waarschuwing vanaf vr 20:00, NIET NEMEN vanaf vr 21:30.'),
-      row('2-minutenregel', '> 2 min', 'Trades gemiddeld langer dan 2 minuten, en minstens 50% van de winst uit trades van meer dan 2 minuten.'),
-      row('Consistent risico', `≈ ${fmt(num(a.normalRisk)||0.5)}%`, 'Op funded hetzelfde risico als in de evaluatie. Plotseling veel grotere lots kan als gokken worden gezien.')
-    ]));
-    html.push(card('lim','Limieten en specificaties', T.lim, [
-      row('Max lots open (alle posities samen)', `${fmt(cap)} lot`, 'Per $10K: 5 lots (5K 2,5 · 25K 10 · 50K 20 · 100K 40 · 200K 80).'),
-      row('Dagreset', `${hm(nr)} NL`, '00:00 brokertijd: GMT+2, of GMT+3 tijdens de Amerikaanse zomertijd. Meestal 23:00 NL, in de omschakelweken 22:00.'),
-      row('Hefboom', `FX 1:${a.ftg ? 30 : 100} · goud 1:30`, ''),
-      row('XAUUSD', '$100 per $1', '1 lot = 100 oz.'),
-      row('EURUSD / GBPUSD', '$10 per pip', '1 lot = 100.000.'),
-      row('Commissie', a.commission === 'raw' ? 'Raw · $5/lot RT' : 'Standard · $0', a.commission === 'raw' ? '$2,50 per lot per kant, meegerekend in je risico.' : ''),
-      row('Position spamming', 'max 2 entries', 'Per trade-idee maximaal 2 posities, of minstens 1 minuut tussen de entries.')
-    ]));
-    if (a.ftg) html.push(card('hard','Focused Trader Group', T.hard, [
-      row('Max open risico', usd(init*0.01,0), '1% van je startkapitaal, cumulatief over al je open posities.'),
-      row('Max lots', `${fmt(2.5*init/10000)} lot`, '2,5 lots per $10K, FX-hefboom 1:30.'),
-      row('Verlies per symbool', usd(init*0.01,0), 'Na 1% verlies op een symbool pas de volgende dag weer handelen op dat symbool.')
-    ]));
-    html.push(card('lim','Payout en scaling', T.lim, [
-      row('Bi-weekly', '$100 + 5 dagen', 'Minimaal $100 brutowinst en 5 handelsdagen voor de eerste payout.'),
-      row('On-demand', `${usd(init*0.02,0)} (2%)`, '40% Best Day Rule: geen enkele dag meer dan 40% van je totale winst.'),
-      row('Aanvragen', 'alles gesloten', 'Alle trades moeten gesloten zijn als je een payout aanvraagt.'),
-      row('Scaling', usd(init*1.10,0), 'Vanaf 10% groei mag je scaling aanvragen.')
-    ]));
-    if (!funded) html.push(card('lim', a.mode === 'eval1' ? 'Evaluatie fase 1' : 'Evaluatie fase 2', T.lim, [
-      row('Winstdoel', a.mode === 'eval1' ? `${usd(init*1.08,0)} (+8%)` : `${usd(init*1.05,0)} (+5%)`, ''),
-      row('Handelsdagen', 'min. 3 per fase', ''),
-      row('Nieuws', 'toegestaan', 'In de evaluatie mag je rond nieuws handelen (jouw eigen buffer geldt wel).')
-    ]));
-    html.push(card('mine','Mijn eigen regels', T.mine, [
-      row('Veiligheidsmarge', `${fmt(m*100,0)}%`, 'Dag-, drawdown- en Max Risk-limieten worden maar tot dit percentage benut (slippage, spread, gaps).'),
-      row('Nieuwsbuffer', `±${num(a.newsBuf) >= 0 ? num(a.newsBuf) : 15} min`, 'Ik handel niet rond high-impact nieuws.'),
-      row('Normaal risico', `${fmt(num(a.normalRisk)||0.5)}% per trade`, 'Waarschuwing bij meer dan 50% afwijking, of meer dan 1% per trade.'),
-      row('Altijd een SL', 'verplicht', 'Zonder SL geeft de tool geen lotsize.')
-    ]));
-    $('ruleCard').innerHTML = html.join('');
-    $('rcAcc').textContent = `${a.name} · ${modeLabel(a.mode)} · $${fmt(init/1000,0)}K`;
+  // ---------- TRADE ----------
+  let lastRun = [];
+  function ticketDist(){
+    const t = st.tk, v = tkVals(), S = SYM[t.sym], entry = num(v.entry), slIn = num(v.sl);
+    let dist = NaN;
+    if (t.slMode === 'price') { if (isFinite(entry) && isFinite(slIn) && entry !== slIn) { dist = Math.abs(entry - slIn); t.dir = slIn < entry ? 'long' : 'short'; } }
+    else if (isFinite(slIn) && slIn > 0) dist = t.sym === 'XAU' ? slIn : slIn * S.pip;
+    return { entry, dist, tp:num(v.tp) };
+  }
+  function statusOf(a, res){ return res.blockers.length || res.roomDayOff <= 0 ? 'bad' : (res.roomDay < res.dailyAllow*res.m*.5 || res.roomMax < res.maxAllow*res.m*.5) ? 'warn' : ''; }
+  function renderTrade(){
+    const t = st.tk, S = SYM[t.sym], now = new Date(), news = todaysNews();
+    if (t.target !== 'all' && !byId(t.target)) t.target = st.accounts.length > 1 ? 'all' : st.accounts[0].id;
+    segAccounts('tkTarget', t.target, true, v => { t.target = v; save(); renderAll(); });
+    $('tkTarget').hidden = st.accounts.length < 2;
+    setSeg('tkSym', t.sym); setSeg('slMode', t.slMode);
+    const { entry, dist, tp } = ticketDist(); setSeg('tkDir', t.dir);
+    $('slLabel').textContent = t.slMode === 'price' ? 'SL' : (t.sym === 'XAU' ? 'SL ($)' : 'SL (pips)');
+    // snelle SL-knoppen
+    const qb = $('slQuick'); qb.innerHTML = '';
+    QUICK[t.sym].forEach(q => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t.sym === 'XAU' ? `SL $${q}` : `SL ${q} pips`;
+      const d = t.sym === 'XAU' ? q : q*S.pip; b.setAttribute('aria-pressed', isFinite(dist) && Math.abs(dist - d) < S.pip/10);
+      b.onclick = () => { const v = tkVals(), e = num(v.entry);
+        if (t.slMode === 'dist') v.sl = String(q); else if (isFinite(e)) v.sl = (t.dir === 'long' ? e - d : e + d).toFixed(S.dec);
+        setVal('sl', v.sl); save(); renderTrade(); };
+      qb.appendChild(b); });
+    $('riskPresets').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', num(b.dataset.r) === num(t.riskPct)));
+
+    const tg = targets();
+    lastRun = tg.map(a => ({ a, res: E.compute(a, { sym:t.sym, dir:t.dir, entry, dist, riskPct:num(t.riskPct), recentLoss:num(t.recentLoss)||0, entries:num(t.entries)||1 }, { now, news, others: st.accounts.filter(x => x.id !== a.id) }) }));
+    const first = lastRun[0].res;
+    $('riskHint').textContent = `${fmt(num(t.riskPct)||0)}% = ${usd(first.riskUsd ?? (first.init*(num(t.riskPct)||0)/100))}${tg.length > 1 ? ' per account' : ''}`;
+
+    // statuskaartjes
+    $('statusGrid').innerHTML = lastRun.map(({a,res}) => {
+      const mr = a.mode === 'funded' ? `<span>Max Risk</span><span>${usd(res.roomRisk,0)}</span>` : '';
+      return `<div class="acc-card"><div class="nm"><i class="st-dot ${statusOf(a,res)}"></i><span class="nmt">${esc(a.name)}</span>${a.mode === 'funded' ? '' : `<span class="tag">${modeLabel(a.mode)}</span>`}</div>
+        <div class="kvs"><span>Dagruimte</span><span>${usd(res.roomDay,0)}</span><span>Tot max DD</span><span>${usd(res.roomMax,0)}</span>${mr}<span>Lots open</span><span>${fmt(res.openLots)} / ${fmt(res.cap,res.cap%1?1:0)}</span></div></div>`;
+    }).join('');
+
+    // resultaat per account
+    const rows = $('resRows'); rows.innerHTML = '';
+    lastRun.forEach(({a,res}) => {
+      const blocked = res.blockers.length > 0, r = document.createElement('div'); r.className = 'res-row' + (blocked ? ' blocked' : '');
+      const bind = res.binding ? res.limits[res.binding].label : '';
+      r.innerHTML = `<div><div class="who">${esc(a.name)}</div><div class="det">${res.noInput ? 'vul entry en SL in' : `risico ${usd(res.risk)} · ${t.dir === 'long' ? 'BUY' : 'SELL'} · begrensd door ${esc(bind.toLowerCase())}`}</div></div>
+        <button class="lotbtn" type="button" ${res.lots > 0 ? '' : 'disabled'} aria-label="Lotsize kopiëren"><span class="lots">${res.noInput ? '–' : fmt(res.lots)}<small>lot</small></span><small class="cp">${res.lots > 0 ? 'tik om te kopiëren' : ''}</small></button>
+        ${blocked ? `<div class="nn"><strong>NIET NEMEN</strong><ul>${res.blockers.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div>` : ''}`;
+      if (res.lots > 0) r.querySelector('.lotbtn').onclick = () => copyText(res.lots.toFixed(2));
+      rows.appendChild(r);
+    });
+    const ok = lastRun.filter(x => !x.res.blockers.length && x.res.lots > 0);
+    const same = $('sameLot');
+    if (lastRun.length > 1 && ok.length === lastRun.length) {
+      const lots = ok.map(x => x.res.lots), allEq = lots.every(l => l === lots[0]);
+      same.hidden = false; same.innerHTML = allEq ? `Zelfde lotsize op ${lastRun.length === 2 ? 'beide' : 'alle'} accounts: <b>${fmt(lots[0])} lot</b>. Typ dit getal twee keer in MT5.` : `Let op: de lotsizes verschillen per account. Gebruik per account het eigen getal.`;
+    } else same.hidden = true;
+
+    // waarschuwingen (zonder dubbelingen)
+    const warns = [...new Set(lastRun.flatMap(x => x.res.warnings))];
+    if (tp > 0 && isFinite(entry) && ((t.dir === 'long' && tp <= entry) || (t.dir === 'short' && tp >= entry))) warns.push('Take-profit ligt aan dezelfde kant als je stop-loss.');
+    const al = $('alerts'); al.innerHTML = '';
+    warns.forEach(w => { const el = document.createElement('div'); el.className = 'alert warn'; el.textContent = w; al.appendChild(el); });
+    if (!warns.length && ok.length === lastRun.length && ok.length) { const el = document.createElement('div'); el.className = 'alert ok'; el.textContent = 'Binnen al je limieten, met je eigen veiligheidsmarge.'; al.appendChild(el); }
+
+    // waarom
+    $('whyBody').innerHTML = lastRun.map(({a,res}) => {
+      const L = res.limits, keys = Object.keys(L);
+      const tpTxt = tp > 0 && isFinite(entry) && res.lots > 0 && isFinite(dist) ? `${usd(res.lots*Math.abs(tp-entry)*S.contract - res.lots*E.commRT(a))} · 1:${fmt(Math.abs(tp-entry)/dist)}` : '–';
+      return `<div class="lbl">${esc(a.name)}</div>
+        <dl class="kv"><dt>SL-afstand + spreadbuffer</dt><dd>${isFinite(dist) ? (t.sym === 'XAU' ? `$${fmt(dist)} + $${fmt(res.bufPrice||0)}` : `${fmt(dist/S.pip,1)} + ${fmt((res.bufPrice||0)/S.pip,1)} pips`) : '–'}</dd>
+        <dt>Verlies per lot bij SL</dt><dd>${res.lossPerLot ? usd(res.lossPerLot) : '–'}</dd><dt>Winst bij TP · R:R</dt><dd>${tpTxt}</dd>
+        <dt>Margin</dt><dd>${res.lots > 0 && isFinite(res.marginPerLot) ? usd(res.lots*res.marginPerLot) : '–'}</dd><dt>Dagruimte na SL</dt><dd>${res.lots > 0 ? usd(res.roomDay - res.risk) : '–'}</dd></dl>
+        <div class="limits">${keys.map(k => `<div class="lim ${k === res.binding ? 'bind' : ''}"><span class="k">${k})</span><span>${esc(L[k].label)}<small>${esc(L[k].note)}</small></span><span class="n">${isFinite(L[k].lots) ? fmt(E.floor2(Math.max(0,L[k].lots))) : '∞'} lot</span></div>`).join('')}</div>`;
+    }).join('');
+
+    // knop
+    const tb = $('takeBtn');
+    tb.disabled = !ok.length;
+    tb.textContent = !ok.length ? 'Niet nemen' : ok.length === lastRun.length ? (lastRun.length > 1 ? `Genomen op ${lastRun.length === 2 ? 'beide' : 'alle'} accounts` : 'Trade genomen') : `Alleen genomen op ${ok.map(x => x.a.name).join(', ')}`;
   }
 
-  // ---------- tradelog ----------
+  // ---------- OPEN ----------
+  function closeValue(p, a, kind){
+    const S = SYM[p.sym], comm = (+p.lots||0)*E.commRT(a);
+    if (kind === 'sl') { const w = E.worstLoss(p, a); return w === null ? NaN : -w; }
+    if (kind === 'tp') { const tp = num(p.tp); return isFinite(tp) ? r2((+p.lots)*Math.abs(tp - (+p.entry))*S.contract - comm) : NaN; }
+    return r2(-comm); // breakeven
+  }
+  function closePos(a, p, pl, note){
+    const now = new Date();
+    a.positions = a.positions.filter(x => x.id !== p.id);
+    a.journal.push({ id:uid(), openT:p.openT || null, closeT:now.getTime(), sym:p.sym, dir:p.dir, lots:+p.lots, entry:p.entry, sl:p.sl, pl, riskPct:p.riskPct ?? null, note:note || '', applied:true });
+    if (a.journal.length > 2000) a.journal = a.journal.slice(-2000);
+    a.closed.push({ t:now.getTime(), sym:p.sym, dir:p.dir, pl, dayKey:E.brokerDayKey(now) }); if (a.closed.length > 300) a.closed = a.closed.slice(-300);
+    a.bal = String(r2(num(a.bal) + pl));
+    const d = todayNL(), row = a.dayLog.find(x => x.date === d); if (row) row.pl = r2(num(row.pl) + pl); else a.dayLog.push({ date:d, pl });
+    a.lastTrade = d;
+  }
+  function renderOpen(){
+    const groups = new Map();
+    st.accounts.forEach(a => a.positions.forEach(p => { const g = p.group || p.id; if (!groups.has(g)) groups.set(g, []); groups.get(g).push({ a, p }); }));
+    const total = st.accounts.reduce((n,a) => n + a.positions.length, 0);
+    $('openBadge').hidden = !total; $('openBadge').textContent = String(total);
+    $('openSum').textContent = total ? `${total} positie${total>1?'s':''} op ${new Set([...groups.values()].flat().map(x => x.a.id)).size} account(s)` : '';
+    const box = $('groupList'); box.innerHTML = '';
+    if (!groups.size) { box.innerHTML = '<p class="empty">Geen open trades. Neem een trade op het tabblad Trade.</p>'; return; }
+    groups.forEach(items => {
+      const p0 = items[0].p, S = SYM[p0.sym], g = document.createElement('div'); g.className = 'grp';
+      const hasTp = items.every(x => isFinite(num(x.p.tp))), noSl = items.some(x => E.worstLoss(x.p, x.a) === null);
+      g.innerHTML = `<div class="grp-h"><b>${S.name} <span class="tag ${p0.dir}">${p0.dir === 'long' ? 'BUY' : 'SELL'}</span></b><span class="sub">${p0.openT ? 'sinds ' + hm(new Date(p0.openT)) + ' · ' : ''}entry ${esc(p0.entry)} · SL ${p0.sl === '' ? '–' : esc(p0.sl)}${isFinite(num(p0.tp)) ? ' · TP ' + esc(p0.tp) : ''}</span></div>
+        ${items.map(({a,p}) => { const w = E.worstLoss(p, a); return `<div class="grp-r"><span>${esc(a.name)}</span><span class="num">${fmt(+p.lots)} lot</span><span class="num ${w === null ? 'neg' : ''}">${w === null ? 'GEEN SL' : usd(-w)}</span></div>`; }).join('')}
+        <div class="grp-a"><button class="btn sl" type="button" data-k="sl" ${noSl ? 'disabled' : ''}>SL geraakt</button><button class="btn tp" type="button" data-k="tp" ${hasTp ? '' : 'disabled'}>TP geraakt</button><button class="btn" type="button" data-k="be">Breakeven</button></div>
+        <button class="grp-more" type="button">Ander resultaat, notitie of verwijderen</button>
+        <div class="grp-x" hidden>
+          ${items.map(({a,p}) => `<div class="row2"><span>${esc(a.name)} · ${fmt(+p.lots)} lot</span><input type="text" inputmode="decimal" placeholder="resultaat $" data-p="${esc(p.id)}" aria-label="Resultaat ${esc(a.name)}"></div>`).join('')}
+          <input type="text" placeholder="Notitie (optioneel)" data-note="1" aria-label="Notitie">
+          <div class="confirm"><button class="btn gold small" type="button" data-act="custom">Sluiten met deze resultaten</button><button class="btn small danger" type="button" data-act="del">Verwijderen zonder loggen</button></div>
+        </div>`;
+      const label = items.length > 1 ? (items.length === 2 ? ' op beide' : ' op alle') : '';
+      g.querySelectorAll('.grp-a .btn').forEach(b => { if (label) b.textContent += label;
+        b.onclick = () => { const note = g.querySelector('[data-note]').value.trim(); let sum = 0;
+          items.forEach(({a,p}) => { const pl = closeValue(p, a, b.dataset.k); if (isFinite(pl)) { closePos(a, p, pl, note); sum += pl; } });
+          save(); renderAll(); toast(`Gesloten${label}: ${sum >= 0 ? '+' : ''}${usd(sum)}`); }; });
+      g.querySelector('.grp-more').onclick = () => { const x = g.querySelector('.grp-x'); x.hidden = !x.hidden;
+        if (!x.hidden) items.forEach(({a,p}) => { const i = x.querySelector(`[data-p="${CSS.escape(p.id)}"]`); if (i && !i.value) { const v = closeValue(p, a, 'sl'); if (isFinite(v)) i.placeholder = `bijv. ${fmt(v)}`; } }); };
+      g.querySelector('[data-act=custom]').onclick = () => {
+        const note = g.querySelector('[data-note]').value.trim(), vals = items.map(({p}) => num(g.querySelector(`[data-p="${CSS.escape(p.id)}"]`).value));
+        if (vals.some(v => !isFinite(v))) { const bad = items.find((x,i) => !isFinite(vals[i])); g.querySelector(`[data-p="${CSS.escape(bad.p.id)}"]`).focus(); return; }
+        items.forEach(({a,p}, i) => closePos(a, p, vals[i], note)); save(); renderAll(); toast('Gesloten en gelogd'); };
+      g.querySelector('[data-act=del]').onclick = () => { items.forEach(({a,p}) => { a.positions = a.positions.filter(x => x.id !== p.id); }); save(); renderAll(); toast('Verwijderd zonder loggen'); };
+      box.appendChild(g);
+    });
+  }
+
+  // ---------- LOG ----------
   const dateOf = ms => E.nlParts(new Date(ms)).date;
   function periodStart(p){
-    const d = todayNL(); if (p === 'all') return '';
-    if (p === 'day') return d;
-    if (p === 'month') return d.slice(0,8) + '01';
+    const d = todayNL(); if (p === 'all') return ''; if (p === 'day') return d; if (p === 'month') return d.slice(0,8) + '01';
     const t = new Date(d + 'T12:00:00Z'), wd = (t.getUTCDay() + 6) % 7; t.setUTCDate(t.getUTCDate() - wd); return t.toISOString().slice(0,10);
   }
   function renderLog(){
-    const a = acc(), per = st.logPeriod || 'week', from = periodStart(per);
-    setSeg('logPeriod', per);
-    $('logAcc').textContent = a.name;
-    const rows = a.journal.filter(j => dateOf(j.closeT) >= from).sort((x,y) => y.closeT - x.closeT);
-    const wins = rows.filter(j => j.pl > 0), losses = rows.filter(j => j.pl < 0), total = rows.reduce((s,j) => s + j.pl, 0);
-    const avg = arr => arr.length ? arr.reduce((s,j) => s + j.pl, 0)/arr.length : NaN;
+    const sel = st.logAcc && (st.logAcc === 'all' || byId(st.logAcc)) ? st.logAcc : (st.accounts.length > 1 ? 'all' : st.accounts[0].id);
+    segAccounts('logAccSeg', sel, true, v => { st.logAcc = v; save(); renderLog(); });
+    $('logAccSeg').hidden = st.accounts.length < 2;
+    const per = st.logPeriod || 'week', from = periodStart(per); setSeg('logPeriod', per);
+    const accs = sel === 'all' ? st.accounts : [byId(sel)];
+    const rows = accs.flatMap(a => a.journal.map(j => ({ a, j }))).filter(x => dateOf(x.j.closeT) >= from).sort((x,y) => y.j.closeT - x.j.closeT);
+    const wins = rows.filter(x => x.j.pl > 0), losses = rows.filter(x => x.j.pl < 0), total = rows.reduce((s,x) => s + x.j.pl, 0);
+    const avg = arr => arr.length ? arr.reduce((s,x) => s + x.j.pl, 0)/arr.length : NaN;
     const stat = (k, v, cls='') => `<div class="stat"><div class="k">${k}</div><div class="v ${cls}">${v}</div></div>`;
-    $('logStats').innerHTML = [
-      stat('Trades', String(rows.length)),
-      stat('Winrate', wins.length + losses.length ? `${fmt(wins.length/(wins.length+losses.length)*100,0)}%` : '–'),
-      stat('Resultaat', `${total > 0 ? '+' : ''}${usd(total)}`, total > 0 ? 'pos' : total < 0 ? 'neg' : ''),
-      stat('Gem. winst', isFinite(avg(wins)) ? usd(avg(wins)) : '–', 'pos'),
-      stat('Gem. verlies', isFinite(avg(losses)) ? usd(avg(losses)) : '–', 'neg'),
-      stat('Gem. R:R', isFinite(avg(wins)) && isFinite(avg(losses)) ? `1:${fmt(Math.abs(avg(wins)/avg(losses)))}` : '–')
-    ].join('');
-    // open
-    const ob = $('logOpen'); ob.innerHTML = '';
-    if (!a.positions.length) ob.innerHTML = '<p class="empty">Geen open posities.</p>';
-    a.positions.forEach(p => { const w = E.worstLoss(p, a), it = document.createElement('div'); it.className = 'item';
-      it.innerHTML = `<div class="main"><b>${SYM[p.sym].name}</b><span class="tag ${p.dir}">${p.dir === 'long' ? 'BUY' : 'SELL'}</span><span class="tag">${fmt(num(p.lots))} lot</span><div class="meta2">${p.openT ? 'open sinds ' + hm(new Date(p.openT)) + ' · ' : ''}entry ${esc(p.entry)} · SL ${p.sl === '' ? '–' : esc(p.sl)}</div></div><span class="pl neg">${w === null ? 'geen SL' : usd(-w)}</span>`;
-      ob.appendChild(it); });
-    $('logOpenSum').textContent = a.positions.length ? `${a.positions.length} open` : '';
-    // gesloten
+    $('logStats').innerHTML = [ stat('Trades', String(rows.length)), stat('Winrate', wins.length + losses.length ? `${fmt(wins.length/(wins.length+losses.length)*100,0)}%` : '–'),
+      stat('Resultaat', `${total > 0 ? '+' : ''}${usd(total)}`, total > 0 ? 'pos' : total < 0 ? 'neg' : ''), stat('Gem. winst', isFinite(avg(wins)) ? usd(avg(wins)) : '–', 'pos'),
+      stat('Gem. verlies', isFinite(avg(losses)) ? usd(avg(losses)) : '–', 'neg'), stat('Gem. R:R', isFinite(avg(wins)) && isFinite(avg(losses)) ? `1:${fmt(Math.abs(avg(wins)/avg(losses)))}` : '–') ].join('');
     const box = $('logList'); box.innerHTML = '';
-    if (!rows.length) { box.innerHTML = `<p class="empty">Nog geen gesloten trades ${per === 'day' ? 'vandaag' : per === 'week' ? 'deze week' : per === 'month' ? 'deze maand' : ''} op ${esc(a.name)}.</p>`; return; }
+    if (!rows.length) { box.innerHTML = '<p class="empty">Nog geen gesloten trades in deze periode.</p>'; }
     let cur = null;
-    rows.forEach(j => {
+    rows.forEach(({a,j}) => {
       const d = dateOf(j.closeT);
-      if (d !== cur) { cur = d; const tot = rows.filter(x => dateOf(x.closeT) === d).reduce((s,x) => s + x.pl, 0), n = rows.filter(x => dateOf(x.closeT) === d).length;
+      if (d !== cur) { cur = d; const day = rows.filter(x => dateOf(x.j.closeT) === d), tot = day.reduce((s,x) => s + x.j.pl, 0);
         const h = document.createElement('div'); h.className = 'daygrp';
-        h.innerHTML = `<span>${new Date(d+'T12:00:00Z').toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})} · ${n} trade${n>1?'s':''}</span><span class="num ${tot>0?'pos':tot<0?'neg':''}">${tot>0?'+':''}${usd(tot)}</span>`; box.appendChild(h); }
+        h.innerHTML = `<span>${new Date(d+'T12:00:00Z').toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})} · ${day.length} trade${day.length>1?'s':''}</span><span class="num ${tot>0?'pos':tot<0?'neg':''}">${tot>0?'+':''}${usd(tot)}</span>`; box.appendChild(h); }
+      const meta = [hm(new Date(j.closeT)), accs.length > 1 ? a.name : null, j.lots != null ? `${fmt(j.lots)} lot` : null, j.riskPct != null ? `${fmt(j.riskPct)}%` : null, j.openT ? `${Math.max(0, Math.round((j.closeT - j.openT)/60e3))} min` : null].filter(Boolean).join(' · ');
       const it = document.createElement('div'); it.className = 'item';
-      const meta = [hm(new Date(j.closeT)), j.lots != null ? `${fmt(j.lots)} lot` : null, j.riskPct != null ? `${fmt(j.riskPct)}% risico` : null, j.openT ? `${Math.max(0, Math.round((j.closeT - j.openT)/60e3))} min open` : null, j.applied ? null : 'niet in balans'].filter(Boolean).join(' · ');
       it.innerHTML = `<div class="main"><b>${SYM[j.sym] ? SYM[j.sym].name : esc(j.sym)}</b><span class="tag ${j.dir}">${j.dir === 'long' ? 'BUY' : 'SELL'}</span><div class="meta2">${esc(meta)}</div>${j.note ? `<div class="note">${esc(j.note)}</div>` : ''}</div>
         <div class="acts"><span class="pl ${j.pl>0?'pos':j.pl<0?'neg':''}">${j.pl>0?'+':''}${usd(j.pl)}</span><button class="x" type="button" aria-label="Trade verwijderen">✕</button></div>
-        <div class="closer" hidden><span class="hint" style="flex:1">Trade uit de log verwijderen${j.applied ? ' en balans en daglog terugdraaien' : ''}?</span><button class="btn small" type="button" data-act="no">Annuleren</button><button class="btn small danger" type="button" data-act="yes">Verwijderen</button></div>`;
+        <div class="closer confirm" hidden><span class="hint">Verwijderen${j.applied ? ' en balans terugdraaien' : ''}?</span><button class="btn small" type="button" data-act="no">Nee</button><button class="btn small danger" type="button" data-act="yes">Verwijderen</button></div>`;
       const c = it.querySelector('.closer');
       it.querySelector('.x').onclick = () => { c.hidden = false; };
       it.querySelector('[data-act=no]').onclick = () => { c.hidden = true; };
-      it.querySelector('[data-act=yes]').onclick = () => {
-        a.journal = a.journal.filter(x => x.id !== j.id);
-        if (j.applied) { a.bal = String(Math.round((num(a.bal) - j.pl)*100)/100);
-          const r = a.dayLog.find(x => x.date === d); if (r) { r.pl = Math.round((num(r.pl) - j.pl)*100)/100; if (r.pl === 0) a.dayLog = a.dayLog.filter(x => x !== r); } }
-        save(); renderAll();
-      };
+      it.querySelector('[data-act=yes]').onclick = () => { a.journal = a.journal.filter(x => x.id !== j.id);
+        if (j.applied) { a.bal = String(r2(num(a.bal) - j.pl)); const r = a.dayLog.find(x => x.date === d); if (r) { r.pl = r2(num(r.pl) - j.pl); if (r.pl === 0) a.dayLog = a.dayLog.filter(x => x !== r); } }
+        save(); renderAll(); };
       box.appendChild(it);
     });
+    // formulier
+    const lgAcc = $('lgAcc'), keep = lgAcc.value;
+    lgAcc.innerHTML = st.accounts.map(a => `<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('');
+    lgAcc.value = byId(keep) ? keep : (sel !== 'all' ? sel : st.accounts[0].id);
   }
 
-  // ---------- tabs ----------
-  let tab = 'trade'; try { tab = localStorage.getItem('alphaRiskDesk.tab') || 'trade'; } catch(e){}
-  function setTab(t){
-    tab = ['trade','log','rules'].includes(t) ? t : 'trade';
-    ['trade','log','rules'].forEach(k => $('tab-'+k).hidden = k !== tab);
-    $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
-    try { localStorage.setItem('alphaRiskDesk.tab', tab); } catch(e){}
-  }
-
-  // ---------- main calc ----------
-  let lastRes = null;
-  function calc(){
-    const a = acc(), t = st.tk, v = tkVals(), S = SYM[t.sym], now = new Date();
-    // ticket afleiden
-    const entry = num(v.entry), slIn = num(v.sl), tp = num(v.tp);
-    let dist = NaN;
-    if (t.slMode === 'price') { if (isFinite(entry) && isFinite(slIn) && entry !== slIn) { dist = Math.abs(entry - slIn); t.dir = slIn < entry ? 'long' : 'short'; setSeg('tkDir', t.dir); } }
-    else if (isFinite(slIn) && slIn > 0) dist = t.sym === 'XAU' ? slIn : slIn * S.pip;
-    const others = st.accounts.filter(x => x.id !== a.id);
-    const res = E.compute(a, { sym:t.sym, dir:t.dir, entry, dist, riskPct:num(t.riskPct), recentLoss:num(t.recentLoss)||0, entries:num(t.entries)||1 }, { now, news:todaysNews(), others });
-    lastRes = res;
+  // ---------- ACCOUNT ----------
+  function renderAcct(){
+    const a = acc(), now = new Date();
+    segAccounts('accSeg', a.id, false, v => { st.active = v; save(); renderAll(); });
+    const add = document.createElement('button'); add.type = 'button'; add.textContent = '+ Account';
+    add.onclick = () => { const a2 = newAccount('Account ' + String.fromCharCode(65 + st.accounts.length)); st.accounts.push(a2); st.active = a2.id; save(); renderAll(); $('settingsBox').open = true; };
+    $('accSeg').appendChild(add);
+    $('accTitle').textContent = a.name + (a.number ? ` · #${a.number}` : '');
+    $('chipMode').textContent = modeLabel(a.mode); $('chipMode').className = 'chip' + (a.mode === 'funded' ? ' ok' : '');
+    setVal('bal', a.bal); setVal('dayStart', a.dayStart); setVal('openPL', a.openPL);
+    setVal('sName', a.name); setVal('sNumber', a.number); setVal('sInit', a.init); setVal('sNormal', a.normalRisk); setVal('sSafety', a.safety);
+    setVal('spXAU', a.spread.XAU); setVal('spEUR', a.spread.EUR); setVal('spGBP', a.spread.GBP); setVal('sNewsBuf', a.newsBuf); setVal('lastTrade', a.lastTrade);
+    $('ftg').checked = !!a.ftg; setSeg('sMode', a.mode); setSeg('sComm', a.commission); setSeg('payType', a.payoutType);
+    if (!$('dlDate').value) $('dlDate').value = todayNL();
+    const res = E.compute(a, { sym:st.tk.sym, dir:st.tk.dir, entry:NaN, dist:NaN, riskPct:0 }, { now, news:[], others:st.accounts.filter(x => x.id !== a.id) });
     const init = res.init, funded = a.mode === 'funded';
-
-    // header
-    $('chipPlan').textContent = `Alpha Pro 8% · $${fmt(init/1000,0)}K`;
-    $('chipMode').textContent = modeLabel(a.mode); $('chipMode').className = 'chip' + (funded ? ' ok' : '');
-    const nr = E.nextReset(now), mins = Math.max(0, Math.round((nr - now)/60e3));
-    $('chipReset').textContent = `Dagreset ${hm(nr)} · over ${Math.floor(mins/60)}u ${String(mins%60).padStart(2,'0')}m`;
-    const ds = daysSince(a.lastTrade), ic = $('chipInact'), im = $('inactMsg');
-    if (ds === null) { ic.hidden = true; im.className = 'alert'; im.textContent = 'Vul de datum van je laatste trade in.'; }
-    else { ic.hidden = ds < 20; ic.className = 'chip ' + (ds >= 25 ? 'bad' : 'warn'); ic.textContent = `${ds} dagen inactief`;
-      im.className = 'alert ' + (ds >= 25 ? 'bad' : ds >= 20 ? 'warn' : 'ok');
-      im.textContent = ds >= 30 ? `${ds} dagen: account wordt definitief gesloten.` : ds >= 25 ? `${ds} dagen geleden. Trade binnen ${30-ds} dagen, anders gaat het account dicht.` : ds >= 20 ? `${ds} dagen geleden. Na 30 dagen gaat het account dicht.` : `${ds} dagen geleden.`; }
-    $('accNumTxt').textContent = a.number ? `#${a.number}` : '';
-
-    // nieuwe dag
-    const needDay = a.dayKey !== E.brokerDayKey(now);
-    $('dayBanner').hidden = !needDay;
-    if (needDay && document.activeElement !== $('dayConfirmVal')) $('dayConfirmVal').value = a.bal;
-
-    // meters
-    $('dailyVal').textContent = usd(res.roomDay);
-    paint($('dailyBar'), res.roomDay / (res.dailyAllow * res.m));
-    $('dailySub').textContent = `Officieel: ondergrens ${usd(res.day.official)} (ruimte ${usd(res.roomDayOff)}) · jouw grens ${usd(res.day.own)} (${fmt(res.m*100,0)}%)`;
-    $('maxVal').textContent = usd(res.roomMax);
-    paint($('maxBar'), res.roomMax / (res.maxAllow * res.m));
-    $('maxSub').textContent = `Officieel: ${usd(res.dd.official)} (ruimte ${usd(res.roomMaxOff)}) · jouw grens ${usd(res.dd.own)}`;
+    $('dailyVal').textContent = usd(res.roomDay); paint($('dailyBar'), res.roomDay/(res.dailyAllow*res.m));
+    $('dailySub').textContent = `Officieel ${usd(res.day.official)} (ruimte ${usd(res.roomDayOff)}) · jouw grens ${usd(res.day.own)} (${fmt(res.m*100,0)}%)`;
+    $('maxVal').textContent = usd(res.roomMax); paint($('maxBar'), res.roomMax/(res.maxAllow*res.m));
+    $('maxSub').textContent = `Officieel ${usd(res.dd.official)} (ruimte ${usd(res.roomMaxOff)}) · jouw grens ${usd(res.dd.own)}`;
     $('mrMeter').hidden = !funded;
-    if (funded) {
-      $('mrVal').textContent = `limiet ${usd(res.mrLimit,0)} · jij ${usd(res.mrOwn,0)}`;
-      $('mrGrid').innerHTML = SYMS.map(s => {
-        const used = a.positions.filter(p => p.sym === s).reduce((x,p) => { const w = E.worstLoss(p, a); return x + (w === null ? Infinity : w); }, 0);
+    if (funded) { $('mrVal').textContent = `limiet ${usd(res.mrLimit,0)} · jij ${usd(res.mrOwn,0)}`;
+      $('mrGrid').innerHTML = SYMS.map(s => { const used = a.positions.filter(p => p.sym === s).reduce((x,p) => { const w = E.worstLoss(p, a); return x + (w === null ? Infinity : w); }, 0);
         const left = res.mrOwn - used, cls = !isFinite(used) || left <= 0 ? 'bad' : left < res.mrOwn*.5 ? 'warn' : '';
-        return `<span>${SYM[s].name}</span><div class="bar"><i class="${cls}" style="width:${isFinite(used) ? Math.min(100, used/res.mrLimit*100) : 100}%"></i></div><span class="num">${isFinite(used) ? usd(used,0) : 'geen SL'} / ${usd(res.mrLimit,0)}</span>`;
-      }).join('');
-    }
-    $('lotsVal').textContent = `${fmt(res.openLots)} / ${fmt(res.cap)}`;
-    paint($('lotsBar'), 1 - res.openLots / res.cap);
+        return `<span>${SYM[s].name}</span><div class="bar"><i class="${cls}" style="width:${isFinite(used) ? Math.min(100, used/res.mrLimit*100) : 100}%"></i></div><span class="num">${isFinite(used) ? usd(used,0) : 'geen SL'} / ${usd(res.mrLimit,0)}</span>`; }).join(''); }
+    $('lotsVal').textContent = `${fmt(res.openLots)} / ${fmt(res.cap)}`; paint($('lotsBar'), 1 - res.openLots/res.cap);
     $('tgtMeter').hidden = funded;
-    if (!funded) {
-      const tp2 = a.mode === 'eval1' ? 0.08 : 0.05, tgt = init*(1+tp2), prog = (res.bal - init)/(tgt - init);
-      $('tgtLbl').textContent = `Winstdoel ${a.mode === 'eval1' ? 'fase 1 (8%)' : 'fase 2 (5%)'}`;
-      $('tgtVal').textContent = res.bal >= tgt ? 'Behaald' : `nog ${usd(tgt - res.bal)}`;
-      $('tgtBar').style.width = (Math.max(0, Math.min(1, prog))*100) + '%';
-      $('tgtSub').textContent = `Doel ${usd(tgt)} · minimaal 3 handelsdagen per fase`;
-    }
-
-    // ticket
-    const riskUsd = init * (num(t.riskPct)||0) / 100;
-    $('riskHint').textContent = `${fmt(num(t.riskPct)||0)}% van ${usd(init,0)} = ${usd(riskUsd)}`;
-    $('riskPresets').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', num(b.dataset.r) === num(t.riskPct)));
-    $('recentWrap').hidden = !funded;
-
-    // verdict
-    const blocked = res.blockers.length > 0;
-    $('verdict').classList.toggle('on', blocked);
-    $('slip').classList.toggle('blocked', blocked);
-    $('verdictList').innerHTML = res.blockers.map(b => `<li>${esc(b)}</li>`).join('');
-    $('lots').textContent = res.noInput ? '–' : fmt(res.lots);
-    const d = $('dir'); d.className = 'dir ' + (t.dir || 'none'); d.textContent = t.dir === 'long' ? 'BUY / LONG' : 'SELL / SHORT';
-    $('rRisk').textContent = res.noInput ? '–' : `${usd(res.risk)} (${fmt(res.risk/init*100)}%)`;
-    $('rDist').textContent = isFinite(dist) ? (t.sym === 'XAU' ? `$${fmt(dist)} + $${fmt(res.bufPrice||0)}` : `${fmt(dist/S.pip,1)} + ${fmt((res.bufPrice||0)/S.pip,1)} pips`) : '–';
-    $('rPer').textContent = res.lossPerLot ? `${usd(res.lossPerLot)}${a.commission === 'raw' ? ' (incl. $5 commissie)' : ''}` : '–';
-    if (isFinite(tp) && isFinite(entry) && res.lots > 0 && isFinite(dist)) {
-      const wrong = (t.dir === 'long' && tp <= entry) || (t.dir === 'short' && tp >= entry);
-      $('rTp').textContent = wrong ? 'TP aan verkeerde kant' : `${usd(res.lots*Math.abs(tp-entry)*S.contract - res.lots*E.commRT(a))} · 1:${fmt(Math.abs(tp-entry)/dist)}`;
-      if (wrong) res.warnings.push('Take-profit ligt aan dezelfde kant als je stop-loss.');
-    } else $('rTp').textContent = '–';
-    $('rMargin').textContent = res.lots > 0 && isFinite(res.marginPerLot) ? `${usd(res.lots*res.marginPerLot)} (1:${E.levOf(t.sym, a)})` : '–';
-    $('rAfter').textContent = res.lots > 0 ? usd(res.roomDay - res.risk) : '–';
-
-    // limieten a-g
-    const L = res.limits, keys = Object.keys(L);
-    $('limits').innerHTML = keys.length ? '<div class="lbl" style="padding:4px 8px">Wat begrenst de lotsize</div>' + keys.map(k =>
-      `<div class="lim ${k === res.binding ? 'bind' : ''}"><span class="k">${k})</span><span>${esc(L[k].label)}<small>${esc(L[k].note)}</small></span><span class="n">${isFinite(L[k].lots) ? fmt(Math.max(0, E.floor2(Math.max(0,L[k].lots)))) : '∞'} lot</span></div>`).join('') : '';
-
-    // waarschuwingen
-    const al = res.warnings.map(w => ['warn', w]);
-    if (!blocked && res.lots > 0 && !al.length) al.push(['ok', 'Binnen al je limieten, met je eigen veiligheidsmarge.']);
-    $('alerts').innerHTML = ''; al.forEach(([k,txt]) => { const el = document.createElement('div'); el.className = 'alert ' + k; el.textContent = txt; $('alerts').appendChild(el); });
-    $('takeBtn').disabled = blocked || !(res.lots > 0);
-
-    // hedging-status over alle accounts
+    if (!funded) { const tp2 = a.mode === 'eval1' ? .08 : .05, tgt = init*(1+tp2), prog = (res.bal - init)/(tgt - init);
+      $('tgtLbl').textContent = `Winstdoel ${a.mode === 'eval1' ? 'fase 1 (8%)' : 'fase 2 (5%)'}`; $('tgtVal').textContent = res.bal >= tgt ? 'Behaald' : `nog ${usd(tgt - res.bal)}`;
+      $('tgtBar').style.width = (Math.max(0, Math.min(1, prog))*100) + '%'; $('tgtSub').textContent = `Doel ${usd(tgt)} · minimaal 3 handelsdagen per fase`; }
+    // inactiviteit + hedging
+    const ds = daysSince(a.lastTrade), im = $('inactMsg');
+    if (ds === null) { im.className = 'alert'; im.textContent = 'Vul de datum van je laatste trade in.'; }
+    else { im.className = 'alert ' + (ds >= 25 ? 'bad' : ds >= 20 ? 'warn' : 'ok'); im.textContent = ds >= 30 ? `${ds} dagen: account wordt gesloten.` : ds >= 20 ? `${ds} dagen geleden. Na 30 dagen gaat het account dicht.` : `${ds} dagen geleden.`; }
     const hedges = [];
     st.accounts.forEach((x, i) => st.accounts.slice(i+1).forEach(y => x.positions.forEach(p => y.positions.forEach(q => {
-      const rel = p.sym === q.sym || (['EUR','GBP'].includes(p.sym) && ['EUR','GBP'].includes(q.sym));
-      if (rel && p.dir !== q.dir) hedges.push(`${x.name} ${p.dir === 'long' ? 'long' : 'short'} ${SYM[p.sym].name} ↔ ${y.name} ${q.dir === 'long' ? 'long' : 'short'} ${SYM[q.sym].name}`);
-    }))));
-    const hm2 = $('hedgeMsg'); hm2.className = 'alert ' + (hedges.length ? 'bad' : 'ok');
-    hm2.textContent = hedges.length ? `Verboden hedge open: ${hedges.join('; ')}.` : 'Geen tegengestelde posities tussen je accounts.';
-
-    renderRuleCard(a, res);
-    return res;
+      if ((p.sym === q.sym || (['EUR','GBP'].includes(p.sym) && ['EUR','GBP'].includes(q.sym))) && p.dir !== q.dir) hedges.push(`${x.name} ${p.dir} ${SYM[p.sym].name} ↔ ${y.name} ${q.dir} ${SYM[q.sym].name}`); }))));
+    $('hedgeMsg').className = 'alert ' + (hedges.length ? 'bad' : 'ok'); $('hedgeMsg').textContent = hedges.length ? `Verboden hedge open: ${hedges.join('; ')}.` : 'Geen tegengestelde posities tussen je accounts.';
+    // payout
+    const p = E.payout(a), box = $('dayLogList'); box.innerHTML = '';
+    a.dayLog.slice().sort((x,y) => y.date.localeCompare(x.date)).forEach(r => { const it = document.createElement('div'); it.className = 'item';
+      it.innerHTML = `<div class="main"><b>${new Date(r.date+'T12:00:00Z').toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})}</b><div class="meta2">${usd(num(r.pl))}${p.total > 0 && num(r.pl) === p.best ? ' · beste dag' : ''}</div></div><div class="acts"><button class="x" type="button" aria-label="Dag verwijderen">✕</button></div>`;
+      it.querySelector('.x').onclick = () => { a.dayLog = a.dayLog.filter(x => x !== r); save(); renderAll(); }; box.appendChild(it); });
+    if (!a.dayLog.length) box.innerHTML = '<p class="empty">Nog geen dagen sinds de laatste payout.</p>';
+    $('payTotal').textContent = usd(p.total); $('payDays').textContent = String(p.days); $('payBest').textContent = p.total > 0 ? `${usd(p.best)} · ${fmt(p.bestPct*100,0)}%` : '–'; $('payNeed').textContent = p.ok ? '–' : usd(p.need);
+    const s = $('payStatus');
+    if (!funded) { s.className = 'alert warn'; s.textContent = 'Payouts gelden pas op een funded account.'; }
+    else if (p.ok) { s.className = 'alert ok'; s.textContent = 'Je mag een payout aanvragen. Sluit eerst al je trades.'; }
+    else { s.className = 'alert warn'; s.textContent = `Nog geen payout: ${p.why.join(', ')}.`; }
+    $('scaleMsg').hidden = !(funded && p.scaling);
   }
 
-  function renderAll(){ fillInputs(); renderAccounts(); const r = calc(); renderPositions(r); renderNews(); renderPayout(); renderLog(); }
+  // ---------- REGELS ----------
+  function renderRules(){
+    const sel = byId(st.rcAcc) ? st.rcAcc : st.active, a = byId(sel);
+    segAccounts('rcAccSeg', sel, false, v => { st.rcAcc = v; renderRules(); });
+    $('rcAccSeg').hidden = st.accounts.length < 2;
+    const init = num(a.init) || 10000, cap = E.lotCap(init, a.ftg), mr = E.maxRiskPct(init), m = (num(a.safety)||80)/100, funded = a.mode === 'funded';
+    const dayAllow = 0.04*Math.min(init, num(a.dayStart)||init);
+    const row = (n, v, d) => `<div class="rc-row"><b>${esc(n)}</b><span class="val">${esc(v)}</span>${d ? `<p>${esc(d)}</p>` : ''}</div>`;
+    const card = (cls, title, tag, rows) => `<div class="rc rc-${cls}"><h3>${esc(title)}${tag}</h3>${rows.join('')}</div>`;
+    const T = { hard:'<span class="tag bad">ACCOUNT DICHT</span>', soft:'<span class="tag warnt">WINST WEG</span>', lim:'<span class="tag">LIMIET</span>', mine:'<span class="tag long">MIJN REGELS</span>' };
+    const h = [];
+    h.push(card('hard','Harde limieten', T.hard, [
+      row('Daily drawdown 4%', `${usd(dayAllow,0)} / dag`, `Ondergrens vandaag ${usd((num(a.dayStart)||init) - dayAllow)}. Getoetst op equity: open verlies telt mee.`),
+      row('Max drawdown 8% (statisch)', usd(init*0.92,0), 'Equity nooit onder deze grens. Reset nooit, beweegt niet mee met winst.'),
+      ...(funded ? [row(`Max Risk ${fmt(mr*100,0)}% per asset`, usd(init*mr,0), 'Open verlies per asset, winnende posities verrekenen niets. Opnieuw openen binnen 10 min in dezelfde richting telt samen.')] : []),
+      row('Inactiviteit', '30 dagen', 'Langer dan 30 dagen geen trade = account dicht.'),
+      row('Hedging tussen accounts', 'verboden', 'Geen tegengestelde posities op je accounts, ook niet EURUSD ↔ GBPUSD. Dezelfde richting op beide mag wel.')]));
+    h.push(card('soft', funded ? 'Funded: overtreden = winst weg' : 'Funded-regels (nu nog niet actief)', T.soft, [
+      row('Nieuws', '±5 min', 'Niet openen of sluiten rond high-impact nieuws op het betrokken paar. SL of TP in het venster telt mee. Speeches en persconferenties: de hele duur.'),
+      row('Weekend holding', 'niet toegestaan', 'Alles dicht vóór het weekend. Waarschuwing vanaf vr 20:00, NIET NEMEN vanaf vr 21:30.'),
+      row('2-minutenregel', '> 2 min', 'Gemiddeld langer dan 2 minuten, en minstens 50% van de winst uit trades van meer dan 2 minuten.'),
+      row('Consistent risico', `≈ ${fmt(num(a.normalRisk)||0.5)}%`, 'Op funded hetzelfde risico als in de evaluatie.')]));
+    h.push(card('lim','Limieten', T.lim, [
+      row('Max lots open (samen)', `${fmt(cap)} lot`, '5 per $10K (5K 2,5 · 25K 10 · 50K 20 · 100K 40 · 200K 80).'),
+      row('Dagreset', `${hm(E.nextReset(new Date()))} NL`, '00:00 brokertijd (GMT+2, of GMT+3 tijdens de Amerikaanse zomertijd).'),
+      row('Hefboom', `FX 1:${a.ftg ? 30 : 100} · goud 1:30`, ''),
+      row('Waarde', '$100/$1 · $10/pip', 'XAUUSD 1 lot = 100 oz; EURUSD en GBPUSD 1 lot = 100.000.'),
+      row('Commissie', a.commission === 'raw' ? 'Raw · $5/lot RT' : 'Standard · $0', ''),
+      row('Position spamming', 'max 2 entries', 'Per trade-idee maximaal 2 posities, of minstens 1 minuut ertussen.'),
+      row('Kopiëren tussen accounts', 'melden', 'Met een trade copier: vooraf bij support melden (Master en Slave). Handmatig dezelfde trade op beide mag.')]));
+    if (a.ftg) h.push(card('hard','Focused Trader Group', T.hard, [row('Max open risico', usd(init*.01,0), '1%, cumulatief.'), row('Max lots', `${fmt(2.5*init/10000)} lot`, 'FX-hefboom 1:30.'), row('Verlies per symbool', usd(init*.01,0), 'Daarna pas morgen weer op dat symbool.')]));
+    h.push(card('lim','Payout en scaling', T.lim, [row('Bi-weekly', '$100 + 5 dagen', ''), row('On-demand', `${usd(init*.02,0)} (2%)`, '40% Best Day Rule.'), row('Aanvragen', 'alles gesloten', ''), row('Scaling', usd(init*1.1,0), 'Vanaf 10% groei.')]));
+    if (!funded) h.push(card('lim', modeLabel(a.mode), T.lim, [row('Winstdoel', a.mode === 'eval1' ? `${usd(init*1.08,0)} (+8%)` : `${usd(init*1.05,0)} (+5%)`, ''), row('Handelsdagen', 'min. 3', ''), row('Nieuws', 'toegestaan', 'Jouw eigen buffer geldt wel.')]));
+    h.push(card('mine','Mijn eigen regels', T.mine, [row('Veiligheidsmarge', `${fmt(m*100,0)}%`, 'Limieten worden maar tot dit percentage benut.'), row('Nieuwsbuffer', `±${num(a.newsBuf) >= 0 ? num(a.newsBuf) : 15} min`, ''), row('Normaal risico', `${fmt(num(a.normalRisk)||0.5)}%`, 'Waarschuwing bij >50% afwijking of >1%.'), row('Altijd een SL', 'verplicht', 'Zonder SL geen lotsize.')]));
+    $('ruleCard').innerHTML = h.join('');
+  }
+
+  // ---------- render + tabs ----------
+  let tab = 'trade'; try { tab = localStorage.getItem('alphaRiskDesk.tab5') || 'trade'; } catch(e){}
+  function setTab(t){
+    tab = ['trade','open','log','acct','rules'].includes(t) ? t : 'trade';
+    ['trade','open','log','acct','rules'].forEach(k => $('tab-'+k).hidden = k !== tab);
+    $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
+    try { localStorage.setItem('alphaRiskDesk.tab5', tab); } catch(e){}
+  }
+  function header(){
+    const nr = E.nextReset(new Date()), mins = Math.max(0, Math.round((nr - new Date())/60e3));
+    $('chipReset').textContent = `Dagreset ${hm(nr)} · over ${Math.floor(mins/60)}u ${String(mins%60).padStart(2,'0')}m`;
+  }
+  function fillTicket(){ const t = st.tk, v = tkVals(); setVal('riskPct', t.riskPct); setVal('entry', v.entry); setVal('sl', v.sl); setVal('tp', v.tp); setVal('recentLoss', t.recentLoss); setVal('entries', t.entries); }
+  function renderAll(){ header(); renderDay(); fillTicket(); renderTrade(); renderNews(); renderOpen(); renderLog(); renderAcct(); renderRules(); }
 
   // ---------- events ----------
-  const bindAcc = (id, fn) => $(id).addEventListener('input', () => { fn(acc(), $(id).value); save(); calc(); renderAccounts(); });
-  bindAcc('bal', (a,v) => a.bal = v);
-  bindAcc('dayStart', (a,v) => { a.dayStart = v; a.dayKey = E.brokerDayKey(new Date()); });
-  bindAcc('openPL', (a,v) => a.openPL = v);
-  bindAcc('sName', (a,v) => a.name = v.trim() || 'Account');
-  bindAcc('sNumber', (a,v) => a.number = v.trim());
-  bindAcc('sInit', (a,v) => a.init = v);
-  bindAcc('sNormal', (a,v) => a.normalRisk = v);
-  bindAcc('sSafety', (a,v) => a.safety = v);
-  bindAcc('sNewsBuf', (a,v) => a.newsBuf = v);
-  ['XAU','EUR','GBP'].forEach(s => bindAcc('sp'+s, (a,v) => a.spread[s] = v));
-  $('lastTrade').addEventListener('change', () => { acc().lastTrade = $('lastTrade').value; save(); calc(); });
-  $('ftg').addEventListener('change', () => { acc().ftg = $('ftg').checked; save(); calc(); });
+  $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { setTab(b.dataset.tab); window.scrollTo(0,0); });
   const segBind = (id, fn) => $(id).querySelectorAll('button').forEach(b => b.addEventListener('click', () => { fn(b.dataset.v); save(); renderAll(); }));
-  segBind('sMode', v => acc().mode = v);
-  segBind('sComm', v => acc().commission = v);
-  segBind('payType', v => acc().payoutType = v);
   segBind('tkSym', v => st.tk.sym = v);
-  segBind('tkDir', v => {
-    const t = st.tk, vv = tkVals(); t.dir = v;
+  segBind('tkDir', v => { const t = st.tk, vv = tkVals(); t.dir = v;
     if (t.slMode === 'price') { const e = num(vv.entry), s = num(vv.sl); if (isFinite(e) && isFinite(s)) { const d = Math.abs(e - s); vv.sl = (v === 'long' ? e - d : e + d).toFixed(SYM[t.sym].dec); } }
-  });
-  segBind('slMode', v => {
-    const t = st.tk, S = SYM[t.sym], vv = tkVals(), e = num(vv.entry), s = num(vv.sl);
-    if (v === t.slMode) return;
+    const tp = num(vv.tp), e = num(vv.entry); if (isFinite(tp) && isFinite(e)) { const d = Math.abs(tp - e); vv.tp = (v === 'long' ? e + d : e - d).toFixed(SYM[t.sym].dec); } });
+  segBind('slMode', v => { const t = st.tk, S = SYM[t.sym], vv = tkVals(), e = num(vv.entry), s = num(vv.sl); if (v === t.slMode) return;
     if (v === 'dist' && isFinite(e) && isFinite(s)) vv.sl = t.sym === 'XAU' ? Math.abs(e - s).toFixed(2) : (Math.abs(e - s)/S.pip).toFixed(1);
     if (v === 'price' && isFinite(e) && isFinite(s)) { const dd = t.sym === 'XAU' ? s : s*S.pip; vv.sl = (t.dir === 'long' ? e - dd : e + dd).toFixed(S.dec); }
-    t.slMode = v;
-  });
+    t.slMode = v; });
   $('riskPresets').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { st.tk.riskPct = b.dataset.r; save(); renderAll(); }));
-  ['riskPct','recentLoss','entries'].forEach(id => $(id).addEventListener('input', () => { st.tk[id] = $(id).value; save(); calc(); }));
-  ['entry','sl','tp'].forEach(id => $(id).addEventListener('input', () => { tkVals()[id] = $(id).value; save(); calc(); }));
-
-  $('dayConfirmBtn').onclick = () => { const v = num($('dayConfirmVal').value); if (!isFinite(v)) { $('dayConfirmVal').focus(); return; }
-    const a = acc(); a.dayStart = String(v); a.dayKey = E.brokerDayKey(new Date()); a.openPL = a.positions.length ? a.openPL : '0'; save(); renderAll(); };
-
-  // posities toevoegen
+  ['riskPct','recentLoss','entries'].forEach(id => $(id).addEventListener('input', () => { st.tk[id] = $(id).value; save(); renderTrade(); }));
+  ['entry','sl','tp'].forEach(id => $(id).addEventListener('input', () => { tkVals()[id] = $(id).value; save(); renderTrade(); }));
+  $('takeBtn').onclick = () => {
+    const t = st.tk, v = tkVals(), S = SYM[t.sym], ok = lastRun.filter(x => !x.res.blockers.length && x.res.lots > 0); if (!ok.length) return;
+    const entry = num(v.entry); let sl = num(v.sl); if (t.slMode === 'dist') { const d = t.sym === 'XAU' ? sl : sl*S.pip; sl = t.dir === 'long' ? entry - d : entry + d; }
+    const tp = num(v.tp), group = uid(), now = Date.now();
+    ok.forEach(({a,res}) => { a.positions.push({ id:uid(), group, sym:t.sym, dir:t.dir, lots:res.lots, entry, sl:+sl.toFixed(S.dec), tp: isFinite(tp) ? +tp : '', openT:now, riskPct:num(t.riskPct)||0 });
+      a.history.push(num(t.riskPct)||0); if (a.history.length > 20) a.history = a.history.slice(-20); a.lastTrade = todayNL(); });
+    save(); renderAll(); toast(`Open op ${ok.map(x => x.a.name).join(' en ')}`);
+  };
+  // nieuws
+  $('nwAddBtn').onclick = () => { const time = $('nwTime').value, name = $('nwName').value.trim(); if (!time) { $('nwTime').focus(); return; } if (!name) { $('nwName').focus(); return; }
+    todaysNews(); st.news.events.push({ id:uid(), time, cur:$('nwCur').value, name, cat:$('nwCat').value, dur:num($('nwDur').value) || 0 }); $('nwName').value = ''; $('nwDur').value = ''; save(); renderAll(); };
+  // open: handmatig
   const pa = { sym:'XAU', dir:'long' };
   $('paSym').querySelectorAll('button').forEach(b => b.onclick = () => { pa.sym = b.dataset.v; setSeg('paSym', pa.sym); });
   $('paDir').querySelectorAll('button').forEach(b => b.onclick = () => { pa.dir = b.dataset.v; setSeg('paDir', pa.dir); });
-  $('paAdd').onclick = () => {
-    const lots = num($('paLots').value), entry = num($('paEntry').value), sl = $('paSl').value.trim() === '' ? '' : num($('paSl').value);
-    if (!(lots > 0) || !isFinite(entry)) { (!(lots > 0) ? $('paLots') : $('paEntry')).focus(); return; }
-    acc().positions.push({ id:uid(), sym:pa.sym, dir:pa.dir, lots, entry, sl: sl === '' || !isFinite(sl) ? '' : sl, openT:Date.now() });
-    $('paLots').value = $('paEntry').value = $('paSl').value = ''; save(); renderAll();
-  };
-  $('takeBtn').onclick = () => {
-    const r = lastRes, a = acc(), t = st.tk, v = tkVals(), S = SYM[t.sym];
-    if (!r || r.blockers.length || !(r.lots > 0)) return;
-    const entry = num(v.entry); let sl = num(v.sl);
-    if (t.slMode === 'dist') { const d = t.sym === 'XAU' ? sl : sl*S.pip; sl = t.dir === 'long' ? entry - d : entry + d; }
-    a.positions.push({ id:uid(), sym:t.sym, dir:t.dir, lots:r.lots, entry, sl:+sl.toFixed(S.dec), openT:Date.now(), riskPct:num(t.riskPct)||0 });
-    a.history.push(num(t.riskPct)||0); if (a.history.length > 20) a.history = a.history.slice(-20);
-    a.lastTrade = todayNL(); save(); renderAll();
-  };
-
-  // nieuws
-  $('nwAddBtn').onclick = () => {
-    const time = $('nwTime').value, name = $('nwName').value.trim();
-    if (!time) { $('nwTime').focus(); return; } if (!name) { $('nwName').focus(); return; }
-    todaysNews(); st.news.events.push({ id:uid(), time, cur:$('nwCur').value, name, cat:$('nwCat').value, dur: num($('nwDur').value) || 0 });
-    $('nwName').value = ''; $('nwDur').value = ''; save(); renderAll();
-  };
-  // daglog
-  $('dlAdd').onclick = () => { const d = $('dlDate').value, pl = num($('dlPl').value); if (!d) return; if (!isFinite(pl)) { $('dlPl').focus(); return; }
-    const a = acc(), row = a.dayLog.find(x => x.date === d); if (row) row.pl = pl; else a.dayLog.push({ date:d, pl }); $('dlPl').value = ''; save(); renderAll(); };
-  $('payReset').onclick = () => { $('payResetConfirm').hidden = false; $('payReset').hidden = true; };
-  $('payResetNo').onclick = () => { $('payResetConfirm').hidden = true; $('payReset').hidden = false; };
-  $('payResetYes').onclick = () => { acc().dayLog = []; save(); $('payResetNo').onclick(); renderAll(); };
-  // account verwijderen
-  $('delAcc').onclick = () => { if (st.accounts.length < 2) return; $('delConfirm').hidden = false; $('delAcc').hidden = true; };
-  $('delNo').onclick = () => { $('delConfirm').hidden = true; $('delAcc').hidden = false; };
-  $('delYes').onclick = () => { st.accounts = st.accounts.filter(a => a.id !== st.active); st.active = st.accounts[0].id; save(); $('delNo').onclick(); renderAll(); };
-
-  // tabs + log
-  $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { setTab(b.dataset.tab); window.scrollTo(0,0); });
+  $('posAdd').addEventListener('toggle', () => { $('paAcc').innerHTML = st.accounts.map(a => `<option value="${esc(a.id)}">${esc(a.name)}</option>`).join(''); });
+  $('paAdd').onclick = () => { const lots = num($('paLots').value), entry = num($('paEntry').value), slv = $('paSl').value.trim(), sl = slv === '' ? '' : num(slv), tp = num($('paTp').value);
+    if (!(lots > 0)) { $('paLots').focus(); return; } if (!isFinite(entry)) { $('paEntry').focus(); return; }
+    const a = byId($('paAcc').value) || acc(), id = uid();
+    a.positions.push({ id, group:id, sym:pa.sym, dir:pa.dir, lots, entry, sl: sl === '' || !isFinite(sl) ? '' : sl, tp: isFinite(tp) ? tp : '', openT:Date.now() });
+    ['paLots','paEntry','paSl','paTp'].forEach(i => $(i).value = ''); save(); renderAll(); };
+  // log
   $('logPeriod').querySelectorAll('button').forEach(b => b.onclick = () => { st.logPeriod = b.dataset.v; save(); renderLog(); });
   const lg = { sym:'XAU', dir:'long' };
   $('lgSym').querySelectorAll('button').forEach(b => b.onclick = () => { lg.sym = b.dataset.v; setSeg('lgSym', lg.sym); });
   $('lgDir').querySelectorAll('button').forEach(b => b.onclick = () => { lg.dir = b.dataset.v; setSeg('lgDir', lg.dir); });
-  function lgDefaults(){ const n = E.nlParts(new Date()); if (!$('lgDate').value) $('lgDate').value = n.date; if (!$('lgTime').value) $('lgTime').value = String(n.h).padStart(2,'0') + ':' + String(n.m).padStart(2,'0'); }
-  $('lgAddBtn').onclick = () => {
-    const pl = num($('lgPl').value), lots = num($('lgLots').value), d = $('lgDate').value, tm = $('lgTime').value || '12:00';
-    if (!isFinite(pl)) { $('lgPl').focus(); return; } if (!d) { $('lgDate').focus(); return; }
-    const a = acc(), closeT = E.nlTimeToDate(d, tm).getTime(), apply = $('lgApply').checked;
+  $('logAdd').addEventListener('toggle', () => { const n = E.nlParts(new Date()); if (!$('lgDate').value) $('lgDate').value = n.date; if (!$('lgTime').value) $('lgTime').value = String(n.h).padStart(2,'0') + ':' + String(n.m).padStart(2,'0'); });
+  $('lgAddBtn').onclick = () => { const pl = num($('lgPl').value), lots = num($('lgLots').value), d = $('lgDate').value || todayNL(), tm = $('lgTime').value || '12:00';
+    if (!isFinite(pl)) { $('lgPl').focus(); return; }
+    const a = byId($('lgAcc').value) || acc(), closeT = E.nlTimeToDate(d, tm).getTime(), apply = $('lgApply').checked;
     a.journal.push({ id:uid(), openT:null, closeT, sym:lg.sym, dir:lg.dir, lots: isFinite(lots) ? lots : null, pl, riskPct:null, note:$('lgNote').value.trim(), applied:apply });
-    if (apply) { a.bal = String(Math.round((num(a.bal) + pl)*100)/100);
-      const r = a.dayLog.find(x => x.date === d); if (r) r.pl = Math.round((num(r.pl) + pl)*100)/100; else a.dayLog.push({ date:d, pl });
+    if (apply) { a.bal = String(r2(num(a.bal) + pl)); const r = a.dayLog.find(x => x.date === d); if (r) r.pl = r2(num(r.pl) + pl); else a.dayLog.push({ date:d, pl });
       a.closed.push({ t:closeT, sym:lg.sym, dir:lg.dir, pl, dayKey:E.brokerDayKey(new Date(closeT)) }); }
     if (!a.lastTrade || d > a.lastTrade) a.lastTrade = d;
-    $('lgPl').value = ''; $('lgNote').value = ''; $('lgLots').value = '';
-    save(); renderAll();
-    const t = $('lgAddBtn'); t.textContent = 'Toegevoegd. Volgende trade invoeren'; setTimeout(() => { t.textContent = 'Trade toevoegen aan log'; }, 1800);
-  };
+    $('lgPl').value = ''; $('lgNote').value = ''; $('lgLots').value = ''; save(); renderAll(); toast('Toegevoegd. Volgende trade?'); };
+  // account
+  const bindAcc = (id, fn) => $(id).addEventListener('input', () => { fn(acc(), $(id).value); save(); renderTrade(); renderAcct(); renderRules(); });
+  bindAcc('bal', (a,v) => a.bal = v); bindAcc('dayStart', (a,v) => { a.dayStart = v; a.dayKey = E.brokerDayKey(new Date()); }); bindAcc('openPL', (a,v) => a.openPL = v);
+  bindAcc('sName', (a,v) => a.name = v.trim() || 'Account'); bindAcc('sNumber', (a,v) => a.number = v.trim()); bindAcc('sInit', (a,v) => a.init = v);
+  bindAcc('sNormal', (a,v) => a.normalRisk = v); bindAcc('sSafety', (a,v) => a.safety = v); bindAcc('sNewsBuf', (a,v) => a.newsBuf = v);
+  ['XAU','EUR','GBP'].forEach(s => bindAcc('sp'+s, (a,v) => a.spread[s] = v));
+  $('lastTrade').addEventListener('change', () => { acc().lastTrade = $('lastTrade').value; save(); renderAcct(); });
+  $('ftg').addEventListener('change', () => { acc().ftg = $('ftg').checked; save(); renderAll(); });
+  segBind('sMode', v => acc().mode = v); segBind('sComm', v => acc().commission = v); segBind('payType', v => acc().payoutType = v);
+  $('dlAdd').onclick = () => { const d = $('dlDate').value, pl = num($('dlPl').value); if (!d) return; if (!isFinite(pl)) { $('dlPl').focus(); return; }
+    const a = acc(), r = a.dayLog.find(x => x.date === d); if (r) r.pl = pl; else a.dayLog.push({ date:d, pl }); $('dlPl').value = ''; save(); renderAll(); };
+  $('payReset').onclick = () => { $('payResetConfirm').hidden = false; $('payReset').hidden = true; };
+  $('payResetNo').onclick = () => { $('payResetConfirm').hidden = true; $('payReset').hidden = false; };
+  $('payResetYes').onclick = () => { acc().dayLog = []; save(); $('payResetNo').onclick(); renderAll(); };
+  $('delAcc').onclick = () => { if (st.accounts.length < 2) { toast('Je hebt minimaal één account nodig'); return; } $('delConfirm').hidden = false; $('delAcc').hidden = true; };
+  $('delNo').onclick = () => { $('delConfirm').hidden = true; $('delAcc').hidden = false; };
+  $('delYes').onclick = () => { st.accounts = st.accounts.filter(a => a.id !== st.active); st.active = st.accounts[0].id; if (st.tk.target !== 'all') st.tk.target = st.active; save(); $('delNo').onclick(); renderAll(); };
 
   // ---------- start ----------
-  setTab(tab); lgDefaults();
+  setTab(tab); renderAll();
+  if (st.migratedFrom) save();
+  setInterval(() => { header(); renderDay(); renderTrade(); renderNews(); }, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { header(); renderDay(); renderTrade(); renderNews(); } });
   if (!window.claude) {
     loadCalendarFile(); setInterval(loadCalendarFile, 15*60e3);
-    $('newsHint').textContent = 'Het high-impact nieuws van deze week komt automatisch uit de kalender in je GitHub-repository (elke 3 uur bijgewerkt). Je kunt zelf events toevoegen. Het venster van Alpha is 5 min vóór tot 5 min ná; speeches en persconferenties rekent de app streng als 60 minuten. Jouw eigen buffer staat bij Instellingen.';
+    $('newsHint').textContent = 'Het high-impact nieuws komt automatisch uit de kalender in je GitHub-repository (elke 3 uur bijgewerkt). Je kunt zelf events toevoegen. Speeches en persconferenties rekent de app streng als 60 minuten.';
     $('footTxt').textContent = 'Hulpmiddel, geen financieel advies. Bij twijfel rekent de app met de strengste uitleg. Je gegevens blijven op dit apparaat.';
   }
-  renderAll();
-  if (st.migratedFrom) save();
-  setInterval(() => { calc(); renderNews(); }, 30000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { calc(); renderNews(); } });
 
   // ---------- sync (window.claude db) ----------
   (async () => {
@@ -1292,16 +1298,13 @@ nav.tabs button[aria-selected="true"]{background:var(--gold);color:var(--panel)}
         const d = snap.exists ? snap.data() : null;
         let remote = null; try { remote = d && typeof d.json === 'string' ? JSON.parse(d.json) : null; } catch(e){}
         if (remote) {
-          if (remote.v === 4 && (d.updatedAt || 0) > (st.updatedAt || 0)) { st = ensureJournal(remote); try { localStorage.setItem(KEY4, JSON.stringify(st)); } catch(e){} renderAll(); }
-          else if (remote.v !== 4 && st.fresh) { st = ensureJournal(migrateV1(remote)); renderAll(); }
+          if (remote.v === 4 && (d.updatedAt || 0) > (st.updatedAt || 0)) { st = normalize(remote); try { localStorage.setItem(KEY4, JSON.stringify(st)); } catch(e){} renderAll(); }
+          else if (remote.v !== 4 && st.fresh) { st = normalize(migrateV1(remote)); renderAll(); }
         }
-        if (first) { first = false; syncRef = ref;
-          if (!remote || remote.v !== 4 || (st.updatedAt || 0) > (d.updatedAt || 0)) { if (!st.updatedAt) st.updatedAt = Date.now(); save(); }
-        }
+        if (first) { first = false; syncRef = ref; if (!remote || remote.v !== 4 || (st.updatedAt || 0) > (d.updatedAt || 0)) { if (!st.updatedAt) st.updatedAt = Date.now(); save(); } }
         setSync('ok');
       }, () => setSync('err'));
-      // optioneel: automatisch nieuws (gedeeld document, alleen-lezen voor de pagina)
-      try { db.doc('shared/news').onSnapshot(s => { autoNews = s.exists ? s.data() : null; calc(); renderNews(); }, () => {}); } catch(e){}
+      try { db.doc('shared/news').onSnapshot(s => { autoNews = s.exists ? s.data() : null; renderTrade(); renderNews(); }, () => {}); } catch(e){}
     } catch(e) { setSync('off'); }
   })();
 })();
